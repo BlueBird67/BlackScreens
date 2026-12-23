@@ -17,7 +17,7 @@ Dans Partner Center, ouvrir BlackScreens et commencer un envoi :
 3. Remplir le questionnaire de classification par âge.
 4. Copier la justification de `runFullTrust` ci-dessous.
 5. Copier les fiches en français et en anglais ci-dessous.
-6. Ajouter au moins une capture d'écran, et l'icône `packaging\Assets\StoreListing-300x300.png`.
+6. Ajouter au moins une capture d'écran, et les images `StoreListing-*.png` de `packaging\Assets` : affiche 1440x2160, carré 2160x2160, vignette 300x300, super héros 3840x2160.
 7. Choisir le prix (gratuit) et la visibilité, puis envoyer.
 
 ## Publier une mise à jour
