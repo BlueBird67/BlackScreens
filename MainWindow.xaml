@@ -240,6 +240,8 @@
                         <Paragraph Margin="0" xml:space="preserve">      Open Source. Working on Windows 10/11. <Hyperlink PreviewMouseLeftButtonDown="Hyperlink_PreviewMouseLeftButtonDown" NavigateUri="https://github.com/BlueBird67/BlackScreens" Foreground="White" Cursor="Hand">Github link</Hyperlink>.</Paragraph>
                         <Paragraph Margin="30 0 0 0">Option file location <Run Text="{Binding Path=OptionFileLocation, Mode=OneWay}"/></Paragraph>
                         <Paragraph Foreground="LightGreen" Margin="0 10 0 0">Updates history</Paragraph>
+                        <Paragraph Margin="0" FontWeight="Bold">v1.15.1 (24/12/2026)</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      - "Set image" link works again</Paragraph>
                         <Paragraph Margin="0" FontWeight="Bold">v1.15 (23/12/2026)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Screens keep their number after sleep or unplugging, no more limit of 6 screens (issues 7 and 10)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Black windows stay above the other "always on top" applications</Paragraph>

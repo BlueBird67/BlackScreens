@@ -80,13 +80,16 @@ public partial class MainWindow : Window
 
     // ---- Screens ----
 
-    private static MonitorInfo ScreenOf(object sender) => ((ScreenViewModel)((FrameworkElement)sender).DataContext).Monitor;
+    /// <summary>A link is not a FrameworkElement, unlike a button.</summary>
+    public static ScreenViewModel ScreenOf(object sender) => (ScreenViewModel)(sender is FrameworkContentElement link
+        ? link.DataContext
+        : ((FrameworkElement)sender).DataContext);
 
-    private void Switch_Click(object sender, RoutedEventArgs e) => app.ToggleScreen(ScreenOf(sender));
+    private void Switch_Click(object sender, RoutedEventArgs e) => app.ToggleScreen(ScreenOf(sender).Monitor);
 
     private void Image_Click(object sender, RoutedEventArgs e)
     {
-        var screen = (ScreenViewModel)((FrameworkElement)sender).DataContext;
+        var screen = ScreenOf(sender);
         if (screen.Image.Length > 0)
         {
             app.SetImage(screen.Monitor, "");
