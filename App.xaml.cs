@@ -81,7 +81,8 @@ public partial class App : Application
         SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
         SystemEvents.PowerModeChanged += OnPowerModeChanged;
 
-        if (preferences.FirstAppLaunch || !preferences.ReduceAppOnLaunch)
+        // Started by Windows: always hidden, even if the option "hide on start" is off
+        if (!StartupService.IsStartedByWindows(e.Args) && (preferences.FirstAppLaunch || !preferences.ReduceAppOnLaunch))
             parameters.ShowParameters();
         preferences.FirstAppLaunch = false;
         SaveSoon();

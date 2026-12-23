@@ -192,4 +192,16 @@
   <data name="useKeyToSwitch" xml:space="preserve">
     <value>Use {0} to switch</value>
   </data>
+  <data name="openWindowsSettings" xml:space="preserve">
+    <value>Open Windows settings</value>
+  </data>
+  <data name="startupBlockedByPolicy" xml:space="preserve">
+    <value>Start with Windows is managed by your organization.</value>
+  </data>
+  <data name="startupBlockedByUser" xml:space="preserve">
+    <value>Start with Windows was switched off in the Windows settings: switch it on again there.</value>
+  </data>
+  <data name="startWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
 </root>

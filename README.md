@@ -17,12 +17,13 @@ Main use cases for multiple screens users:
 Just install the app with the Windows installer you can download here https://github.com/BlueBird67/BlackScreens/releases/download/1.13/BlackScreens.v1.13.Setup.msi [Current version 1.13 - 31/07/2023]
 
 ## Versions
-- v1.15 (beta)
+- v1.15 (23/12/2026)
   - Screens keep their number after sleep or unplugging, no more limit of 6 screens (#7, #10)
   - Black windows stay above other "always on top" applications
   - Exact position with screens using different scales
   - Shortcuts can be changed or disabled (#5), without keyboard hook
   - Options are always saved, image choice works in french
+  - "Start with Windows" option
   - "Copy diagnostic" to help solving problems
 - v1.13 (31/07/2023)
   - Added App option hide on windows Icon Task bar on launch
@@ -57,6 +58,10 @@ Thank you.
 
 ## Other code used
 - Hardcodet.NotifyIcon.Wpf https://github.com/hardcodet/wpf-notifyicon
+
+## Privacy
+
+No data is collected: see [PRIVACY.md](PRIVACY.md)
 
 ## License
 

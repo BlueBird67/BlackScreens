@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- 19041 : acces a l'API de demarrage des applications du Store. Fonctionne depuis Windows 10 1809 -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
     <RootNamespace>BlackScreens</RootNamespace>
@@ -13,11 +15,11 @@
     <NeutralLanguage>en</NeutralLanguage>
     <SatelliteResourceLanguages>en;fr</SatelliteResourceLanguages>
     <!-- Seul endroit ou changer la version -->
-    <Version>1.15.0-beta1</Version>
+    <Version>1.15.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>BlackScreens</Product>
     <Company>BlueBird</Company>
-    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;artifacts\**;docs\**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;packaging\**;artifacts\**;docs\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,6 +29,11 @@
   <ItemGroup>
     <Resource Include="moon.png" />
     <Resource Include="moon.ico" />
+  </ItemGroup>
+
+  <!-- Outils makeappx et makepri, seulement pour packaging\build-msix.ps1 -->
+  <ItemGroup Condition="'$(PackMsix)' == 'true'">
+    <PackageDownload Include="Microsoft.Windows.SDK.BuildTools" Version="[10.0.28000.3231]" />
   </ItemGroup>
 
 </Project>

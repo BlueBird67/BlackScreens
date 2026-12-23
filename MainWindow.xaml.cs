@@ -118,6 +118,15 @@ public partial class MainWindow : Window
         }
     }
 
+    private void StartupSettings_Click(object sender, RoutedEventArgs e) =>
+        Process.Start(new ProcessStartInfo("ms-settings:startupapps") { UseShellExecute = true });
+
+    protected override void OnActivated(EventArgs e)
+    {
+        base.OnActivated(e);
+        _ = ((MainViewModel)DataContext).RefreshStartupAsync();
+    }
+
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.OriginalSource is System.Windows.Controls.ComboBox or System.Windows.Controls.ComboBoxItem)

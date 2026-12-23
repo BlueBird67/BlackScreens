@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modele : build-msix.ps1 remplace les valeurs entre @ -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap desktop rescap">
+  <Identity Name="@Name@" Publisher="@Publisher@" Version="@Version@" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>@DisplayName@</DisplayName>
+    <PublisherDisplayName>@PublisherDisplayName@</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="fr-FR" />
+  </Resources>
+  <Applications>
+    <Application Id="BlackScreens" Executable="BlackScreens.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="@DisplayName@" Description="Switch off any screen with a keyboard shortcut"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Desactive tant que l'utilisateur ne coche pas l'option. TaskId : voir StartupService.cs -->
+        <desktop:Extension Category="windows.startupTask" Executable="BlackScreens.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="BlackScreensStartup" Enabled="false" DisplayName="@DisplayName@" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

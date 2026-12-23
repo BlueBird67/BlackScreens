@@ -55,6 +55,9 @@ internal static class NativeMethods
     [DllImport("dwmapi.dll")]
     internal static extern int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out int value, int size);
 
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    internal static extern int GetCurrentPackageFullName(ref uint length, char[]? name);
+
     // ---- Keyboard shortcuts ----
 
     internal const int WM_HOTKEY = 0x0312;

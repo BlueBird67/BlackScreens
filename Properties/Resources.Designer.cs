@@ -234,5 +234,33 @@ namespace BlackScreens.Properties {
                 return ResourceManager.GetString("useKeyToSwitch", resourceCulture);
             }
         }
+
+        /// <summary>Open Windows settings</summary>
+        public static string openWindowsSettings {
+            get {
+                return ResourceManager.GetString("openWindowsSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>Start with Windows is managed by your organization.</summary>
+        public static string startupBlockedByPolicy {
+            get {
+                return ResourceManager.GetString("startupBlockedByPolicy", resourceCulture);
+            }
+        }
+
+        /// <summary>Start with Windows was switched off in the Windows settings: switch it on again there.</summary>
+        public static string startupBlockedByUser {
+            get {
+                return ResourceManager.GetString("startupBlockedByUser", resourceCulture);
+            }
+        }
+
+        /// <summary>Start with Windows</summary>
+        public static string startWithWindows {
+            get {
+                return ResourceManager.GetString("startWithWindows", resourceCulture);
+            }
+        }
     }
 }

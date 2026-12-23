@@ -27,6 +27,7 @@ public sealed record HotkeyChoice(HotkeyMode Mode, string Label);
 public sealed class MainViewModel(UserPreferences preferences, string preferencesFile) : INotifyPropertyChanged
 {
     private string allScreensShortcut = "";
+    private StartupState startup;
 
     public event PropertyChangedEventHandler? PropertyChanged;
     /// <summary>An option was changed by the user.</summary>
@@ -80,6 +81,36 @@ public sealed class MainViewModel(UserPreferences preferences, string preference
     {
         get => preferences.ReduceAppOnLaunch;
         set { preferences.ReduceAppOnLaunch = value; NotifyOption(); }
+    }
+
+    /// <summary>Kept by Windows, not in the preferences file.</summary>
+    public bool StartWithWindows
+    {
+        get => startup == StartupState.Enabled;
+        set => _ = ChangeStartupAsync(value);
+    }
+
+    /// <summary>Explains why Windows refuses the option, or empty.</summary>
+    public string StartupMessage => startup switch
+    {
+        StartupState.BlockedByUser => Resources.startupBlockedByUser,
+        StartupState.BlockedByPolicy => Resources.startupBlockedByPolicy,
+        _ => ""
+    };
+
+    public bool HasStartupMessage => StartupMessage.Length > 0;
+
+    /// <summary>The option may have been changed in the Windows settings.</summary>
+    public async Task RefreshStartupAsync() => ShowStartup(await StartupService.GetStateAsync());
+
+    private async Task ChangeStartupAsync(bool enable) => ShowStartup(await StartupService.SetAsync(enable));
+
+    private void ShowStartup(StartupState state)
+    {
+        startup = state;
+        Notify(nameof(StartWithWindows));
+        Notify(nameof(StartupMessage));
+        Notify(nameof(HasStartupMessage));
     }
 
     public HotkeyMode Hotkeys

@@ -6,6 +6,7 @@
         Title="BlackScreens"
         FontSize="18" Foreground="White" Background="Black" FontFamily="Ubuntu" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" BorderThickness="1" WindowStyle="None" KeyDown="Window_KeyDown" Width="800" SizeToContent="Height">
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         <Style x:Key="FocusVisual">
             <Setter Property="Control.Template">
                 <Setter.Value>
@@ -201,7 +202,14 @@
             <CheckBox Margin="0 0 0 8" Foreground="White" Background="Black" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding ReduceAppOnLaunch}">
                 <TextBlock Text="{x:Static rs:Resources.hideOnTaskbarOnStart}" Margin="6 0 0 0"/>
             </CheckBox>
+            <CheckBox Margin="0 0 35 8" Foreground="White" Background="Black" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding StartWithWindows}">
+                <TextBlock Text="{x:Static rs:Resources.startWithWindows}" Margin="6 0 0 0"/>
+            </CheckBox>
         </WrapPanel>
+        <TextBlock Margin="35 0 35 8" FontSize="14" TextWrapping="Wrap" Foreground="#FF8888" Visibility="{Binding HasStartupMessage, Converter={StaticResource BoolToVisibility}}">
+            <Run Text="{Binding StartupMessage, Mode=OneWay}"/>
+            <Hyperlink Click="StartupSettings_Click" Foreground="White"><Run Text="{x:Static rs:Resources.openWindowsSettings}"/></Hyperlink>
+        </TextBlock>
 
         <StackPanel Orientation="Horizontal" Margin="35 5 35 0">
             <TextBlock Text="{x:Static rs:Resources.shortcuts}" VerticalAlignment="Center" Margin="0 0 12 0"/>
@@ -232,12 +240,13 @@
                         <Paragraph Margin="0" xml:space="preserve">      Open Source. Working on Windows 10/11. <Hyperlink PreviewMouseLeftButtonDown="Hyperlink_PreviewMouseLeftButtonDown" NavigateUri="https://github.com/BlueBird67/BlackScreens" Foreground="White" Cursor="Hand">Github link</Hyperlink>.</Paragraph>
                         <Paragraph Margin="30 0 0 0">Option file location <Run Text="{Binding Path=OptionFileLocation, Mode=OneWay}"/></Paragraph>
                         <Paragraph Foreground="LightGreen" Margin="0 10 0 0">Updates history</Paragraph>
-                        <Paragraph Margin="0" FontWeight="Bold">v1.15 (beta)</Paragraph>
+                        <Paragraph Margin="0" FontWeight="Bold">v1.15 (23/12/2026)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Screens keep their number after sleep or unplugging, no more limit of 6 screens (issues 7 and 10)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Black windows stay above the other "always on top" applications</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Exact position with screens using different scales</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Shortcuts can be changed or disabled (issue 5)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Options are always saved, image choice works in french</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      - "Start with Windows" option</Paragraph>
                         <Paragraph Margin="0" FontWeight="Bold">v1.14 (27/08/2023)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Add multilanguage, with english and french, auto detected by OS language (english is default)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Correct bug of shortcuts (issues 4)</Paragraph>

@@ -192,4 +192,16 @@
   <data name="useKeyToSwitch" xml:space="preserve">
     <value>{0} pour éteindre ou rallumer</value>
   </data>
+  <data name="openWindowsSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres Windows</value>
+  </data>
+  <data name="startupBlockedByPolicy" xml:space="preserve">
+    <value>Le démarrage avec Windows est géré par votre organisation.</value>
+  </data>
+  <data name="startupBlockedByUser" xml:space="preserve">
+    <value>Le démarrage a été désactivé dans les paramètres de Windows : réactivez-le là-bas.</value>
+  </data>
+  <data name="startWithWindows" xml:space="preserve">
+    <value>Lancer au démarrage de Windows</value>
+  </data>
 </root>
