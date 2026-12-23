@@ -59,130 +59,207 @@ namespace BlackScreens.Properties {
                 resourceCulture = value;
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Allow click through.
-        /// </summary>
+
+        /// <summary>About BlackScreens</summary>
+        public static string about {
+            get {
+                return ResourceManager.GetString("about", resourceCulture);
+            }
+        }
+
+        /// <summary>Click through</summary>
         public static string allowClickThrough {
             get {
                 return ResourceManager.GetString("allowClickThrough", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Alt+1 : switch 1st screen.
-        /// </summary>
-        public static string alt1_switch {
+
+        /// <summary>{0}: all screens</summary>
+        public static string allScreens {
             get {
-                return ResourceManager.GetString("alt1_switch", resourceCulture);
+                return ResourceManager.GetString("allScreens", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Alt+2 : switch 2nd screen.
-        /// </summary>
-        public static string alt2_switch {
+
+        /// <summary>BlackScreens is already running. Look for the moon icon near the clock.</summary>
+        public static string alreadyRunning {
             get {
-                return ResourceManager.GetString("alt2_switch", resourceCulture);
+                return ResourceManager.GetString("alreadyRunning", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Alt+3 : switch 3th screen.
-        /// </summary>
-        public static string alt3_switch {
+
+        /// <summary>Click on this screen to show parameters</summary>
+        public static string clickToShowParameters {
             get {
-                return ResourceManager.GetString("alt3_switch", resourceCulture);
+                return ResourceManager.GetString("clickToShowParameters", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Alt + 4 : switch 4th screen.
-        /// </summary>
-        public static string alt4_switch {
+
+        /// <summary>Copy diagnostic</summary>
+        public static string copyDiagnostic {
             get {
-                return ResourceManager.GetString("alt4_switch", resourceCulture);
+                return ResourceManager.GetString("copyDiagnostic", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Alt + 5 : switch 5th screen.
-        /// </summary>
-        public static string alt5_switch {
+
+        /// <summary>Diagnostic copied: paste it in your message</summary>
+        public static string diagnosticCopied {
             get {
-                return ResourceManager.GetString("alt5_switch", resourceCulture);
+                return ResourceManager.GetString("diagnosticCopied", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Alt + 6 : switch 6th screen.
-        /// </summary>
-        public static string alt6_switch {
+
+        /// <summary>Clipboard not available, try again</summary>
+        public static string diagnosticFailed {
             get {
-                return ResourceManager.GetString("alt6_switch", resourceCulture);
+                return ResourceManager.GetString("diagnosticFailed", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Exit.
-        /// </summary>
+
+        /// <summary>Exit</summary>
         public static string exitBtn {
             get {
                 return ResourceManager.GetString("exitBtn", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Hide on taskbar on start.
-        /// </summary>
+
+        /// <summary>Hide on start</summary>
         public static string hideOnTaskbarOnStart {
             get {
                 return ResourceManager.GetString("hideOnTaskbarOnStart", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Hide texts.
-        /// </summary>
+
+        /// <summary>Hide parameters</summary>
+        public static string hideParameters {
+            get {
+                return ResourceManager.GetString("hideParameters", resourceCulture);
+            }
+        }
+
+        /// <summary>Hide texts</summary>
         public static string hideTexts {
             get {
                 return ResourceManager.GetString("hideTexts", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Minimize.
-        /// </summary>
+
+        /// <summary>Images</summary>
+        public static string imageFiles {
+            get {
+                return ResourceManager.GetString("imageFiles", resourceCulture);
+            }
+        }
+
+        /// <summary>Minimize</summary>
         public static string minimizeBtn {
             get {
                 return ResourceManager.GetString("minimizeBtn", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Opacity.
-        /// </summary>
+
+        /// <summary>Opacity</summary>
         public static string opacity {
             get {
                 return ResourceManager.GetString("opacity", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Set image.
-        /// </summary>
+
+        /// <summary>Set image</summary>
         public static string setImage {
             get {
                 return ResourceManager.GetString("setImage", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Recherche une chaîne localisée semblable à Stop using image.
-        /// </summary>
+
+        /// <summary>Shortcuts</summary>
+        public static string shortcuts {
+            get {
+                return ResourceManager.GetString("shortcuts", resourceCulture);
+            }
+        }
+
+        /// <summary>Disabled</summary>
+        public static string shortcutsDisabled {
+            get {
+                return ResourceManager.GetString("shortcutsDisabled", resourceCulture);
+            }
+        }
+
+        /// <summary>{0}: already used by another application</summary>
+        public static string shortcutUnavailable {
+            get {
+                return ResourceManager.GetString("shortcutUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>Show parameters</summary>
+        public static string showParameters {
+            get {
+                return ResourceManager.GetString("showParameters", resourceCulture);
+            }
+        }
+
+        /// <summary>Stop using image</summary>
         public static string stopUsingImage {
             get {
                 return ResourceManager.GetString("stopUsingImage", resourceCulture);
+            }
+        }
+
+        /// <summary>Switch off</summary>
+        public static string switchOff {
+            get {
+                return ResourceManager.GetString("switchOff", resourceCulture);
+            }
+        }
+
+        /// <summary>Switch on</summary>
+        public static string switchOn {
+            get {
+                return ResourceManager.GetString("switchOn", resourceCulture);
+            }
+        }
+
+        /// <summary>Screen {0}</summary>
+        public static string unnamedScreen {
+            get {
+                return ResourceManager.GetString("unnamedScreen", resourceCulture);
+            }
+        }
+
+        /// <summary>Use {0} to switch</summary>
+        public static string useKeyToSwitch {
+            get {
+                return ResourceManager.GetString("useKeyToSwitch", resourceCulture);
+            }
+        }
+
+        /// <summary>Open Windows settings</summary>
+        public static string openWindowsSettings {
+            get {
+                return ResourceManager.GetString("openWindowsSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>Start with Windows is managed by your organization.</summary>
+        public static string startupBlockedByPolicy {
+            get {
+                return ResourceManager.GetString("startupBlockedByPolicy", resourceCulture);
+            }
+        }
+
+        /// <summary>Start with Windows was switched off in the Windows settings: switch it on again there.</summary>
+        public static string startupBlockedByUser {
+            get {
+                return ResourceManager.GetString("startupBlockedByUser", resourceCulture);
+            }
+        }
+
+        /// <summary>Start with Windows</summary>
+        public static string startWithWindows {
+            get {
+                return ResourceManager.GetString("startWithWindows", resourceCulture);
             }
         }
     }

@@ -117,35 +117,44 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="about" xml:space="preserve">
+    <value>About BlackScreens</value>
+  </data>
   <data name="allowClickThrough" xml:space="preserve">
-    <value>Allow click through</value>
+    <value>Click through</value>
   </data>
-  <data name="alt1_switch" xml:space="preserve">
-    <value>Alt+1 : switch 1st screen</value>
+  <data name="allScreens" xml:space="preserve">
+    <value>{0}: all screens</value>
   </data>
-  <data name="alt2_switch" xml:space="preserve">
-    <value>Alt+2 : switch 2nd screen</value>
+  <data name="alreadyRunning" xml:space="preserve">
+    <value>BlackScreens is already running. Look for the moon icon near the clock.</value>
   </data>
-  <data name="alt3_switch" xml:space="preserve">
-    <value>Alt+3 : switch 3th screen</value>
+  <data name="clickToShowParameters" xml:space="preserve">
+    <value>Click on this screen to show parameters</value>
   </data>
-  <data name="alt4_switch" xml:space="preserve">
-    <value>Alt + 4 : switch 4th screen</value>
+  <data name="copyDiagnostic" xml:space="preserve">
+    <value>Copy diagnostic</value>
   </data>
-  <data name="alt5_switch" xml:space="preserve">
-    <value>Alt + 5 : switch 5th screen</value>
+  <data name="diagnosticCopied" xml:space="preserve">
+    <value>Diagnostic copied: paste it in your message</value>
   </data>
-  <data name="alt6_switch" xml:space="preserve">
-    <value>Alt + 6 : switch 6th screen</value>
+  <data name="diagnosticFailed" xml:space="preserve">
+    <value>Clipboard not available, try again</value>
   </data>
   <data name="exitBtn" xml:space="preserve">
     <value>Exit</value>
   </data>
   <data name="hideOnTaskbarOnStart" xml:space="preserve">
-    <value>Hide on taskbar on start</value>
+    <value>Hide on start</value>
+  </data>
+  <data name="hideParameters" xml:space="preserve">
+    <value>Hide parameters</value>
   </data>
   <data name="hideTexts" xml:space="preserve">
     <value>Hide texts</value>
+  </data>
+  <data name="imageFiles" xml:space="preserve">
+    <value>Images</value>
   </data>
   <data name="minimizeBtn" xml:space="preserve">
     <value>Minimize</value>
@@ -156,7 +165,43 @@
   <data name="setImage" xml:space="preserve">
     <value>Set image</value>
   </data>
+  <data name="shortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="shortcutsDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="shortcutUnavailable" xml:space="preserve">
+    <value>{0}: already used by another application</value>
+  </data>
+  <data name="showParameters" xml:space="preserve">
+    <value>Show parameters</value>
+  </data>
   <data name="stopUsingImage" xml:space="preserve">
     <value>Stop using image</value>
+  </data>
+  <data name="switchOff" xml:space="preserve">
+    <value>Switch off</value>
+  </data>
+  <data name="switchOn" xml:space="preserve">
+    <value>Switch on</value>
+  </data>
+  <data name="unnamedScreen" xml:space="preserve">
+    <value>Screen {0}</value>
+  </data>
+  <data name="useKeyToSwitch" xml:space="preserve">
+    <value>Use {0} to switch</value>
+  </data>
+  <data name="openWindowsSettings" xml:space="preserve">
+    <value>Open Windows settings</value>
+  </data>
+  <data name="startupBlockedByPolicy" xml:space="preserve">
+    <value>Start with Windows is managed by your organization.</value>
+  </data>
+  <data name="startupBlockedByUser" xml:space="preserve">
+    <value>Start with Windows was switched off in the Windows settings: switch it on again there.</value>
+  </data>
+  <data name="startWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
   </data>
 </root>

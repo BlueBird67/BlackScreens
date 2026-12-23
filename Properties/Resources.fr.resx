@@ -117,26 +117,29 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="about" xml:space="preserve">
+    <value>À propos de BlackScreens</value>
+  </data>
   <data name="allowClickThrough" xml:space="preserve">
-    <value>Click au travers</value>
+    <value>Clic au travers</value>
   </data>
-  <data name="alt1_switch" xml:space="preserve">
-    <value>Alt+1 : switch 1er écran</value>
+  <data name="allScreens" xml:space="preserve">
+    <value>{0} : tous les écrans</value>
   </data>
-  <data name="alt2_switch" xml:space="preserve">
-    <value>Alt+2 : switch 2ème écran</value>
+  <data name="alreadyRunning" xml:space="preserve">
+    <value>BlackScreens est déjà lancé. Cherchez l'icône de lune près de l'horloge.</value>
   </data>
-  <data name="alt3_switch" xml:space="preserve">
-    <value>Alt+3 : switch 3ème écran</value>
+  <data name="clickToShowParameters" xml:space="preserve">
+    <value>Cliquez sur cet écran pour afficher les paramètres</value>
   </data>
-  <data name="alt4_switch" xml:space="preserve">
-    <value>Alt + 4 : switch 4ème écran</value>
+  <data name="copyDiagnostic" xml:space="preserve">
+    <value>Copier le diagnostic</value>
   </data>
-  <data name="alt5_switch" xml:space="preserve">
-    <value>Alt + 5 : switch 5ème écran</value>
+  <data name="diagnosticCopied" xml:space="preserve">
+    <value>Diagnostic copié : collez-le dans votre message</value>
   </data>
-  <data name="alt6_switch" xml:space="preserve">
-    <value>Alt + 6 : switch 6ème écran</value>
+  <data name="diagnosticFailed" xml:space="preserve">
+    <value>Presse-papiers indisponible, réessayez</value>
   </data>
   <data name="exitBtn" xml:space="preserve">
     <value>Quitter</value>
@@ -144,8 +147,14 @@
   <data name="hideOnTaskbarOnStart" xml:space="preserve">
     <value>Cacher l'app au démarrage</value>
   </data>
+  <data name="hideParameters" xml:space="preserve">
+    <value>Cacher les paramètres</value>
+  </data>
   <data name="hideTexts" xml:space="preserve">
     <value>Cacher les textes</value>
+  </data>
+  <data name="imageFiles" xml:space="preserve">
+    <value>Images</value>
   </data>
   <data name="minimizeBtn" xml:space="preserve">
     <value>Réduire</value>
@@ -156,7 +165,43 @@
   <data name="setImage" xml:space="preserve">
     <value>Choisir une image</value>
   </data>
+  <data name="shortcuts" xml:space="preserve">
+    <value>Raccourcis</value>
+  </data>
+  <data name="shortcutsDisabled" xml:space="preserve">
+    <value>Désactivés</value>
+  </data>
+  <data name="shortcutUnavailable" xml:space="preserve">
+    <value>{0} : déjà utilisé par une autre application</value>
+  </data>
+  <data name="showParameters" xml:space="preserve">
+    <value>Afficher les paramètres</value>
+  </data>
   <data name="stopUsingImage" xml:space="preserve">
     <value>Annuler l'image</value>
+  </data>
+  <data name="switchOff" xml:space="preserve">
+    <value>Éteindre</value>
+  </data>
+  <data name="switchOn" xml:space="preserve">
+    <value>Rallumer</value>
+  </data>
+  <data name="unnamedScreen" xml:space="preserve">
+    <value>Écran {0}</value>
+  </data>
+  <data name="useKeyToSwitch" xml:space="preserve">
+    <value>{0} pour éteindre ou rallumer</value>
+  </data>
+  <data name="openWindowsSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres Windows</value>
+  </data>
+  <data name="startupBlockedByPolicy" xml:space="preserve">
+    <value>Le démarrage avec Windows est géré par votre organisation.</value>
+  </data>
+  <data name="startupBlockedByUser" xml:space="preserve">
+    <value>Le démarrage a été désactivé dans les paramètres de Windows : réactivez-le là-bas.</value>
+  </data>
+  <data name="startWithWindows" xml:space="preserve">
+    <value>Lancer au démarrage de Windows</value>
   </data>
 </root>
