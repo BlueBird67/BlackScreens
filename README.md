@@ -17,6 +17,8 @@ Main use cases for multiple screens users:
 Just install the app with the Windows installer you can download here https://github.com/BlueBird67/BlackScreens/releases/download/1.13/BlackScreens.v1.13.Setup.msi [Current version 1.13 - 31/07/2023]
 
 ## Versions
+- v1.15.1 (24/12/2026)
+  - "Set image" link works again
 - v1.15 (23/12/2026)
   - Screens keep their number after sleep or unplugging, no more limit of 6 screens (#7, #10)
   - Black windows stay above other "always on top" applications
