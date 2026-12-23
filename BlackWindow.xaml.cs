@@ -1,256 +1,121 @@
-﻿using NLog.Targets.Wrappers;
-using System;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
-using System.Windows.Forms;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using WindowsDisplayAPI.DisplayConfig;
+using static BlackScreensWPF.NativeMethods;
 
-namespace BlackScreensWPF
+namespace BlackScreensWPF;
+
+/// <summary>Black window (or image) covering one monitor.</summary>
+public partial class BlackWindow : Window
 {
-    /// <summary>
-    /// Logique d'interaction pour BlackWindow.xaml
-    /// </summary>
-    public partial class BlackWindow : Window
+    private readonly DispatcherTimer cursorTimer = new();
+    private string? currentImage;
+
+    public IntPtr Handle { get; }
+    public MonitorInfo Monitor { get; private set; }
+
+    public BlackWindow(MonitorInfo monitor)
     {
-        private int mouseCursorTimerMsCount = 0;
-
-        private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
-        private const UInt32 SWP_NOSIZE = 0x0001;
-        private const UInt32 SWP_NOMOVE = 0x0002;
-        private const UInt32 SWP_ASYNCWINDOWPOS = 0x4000;
-        private const UInt32 TOPMOST_FLAGS = SWP_NOMOVE | SWP_NOSIZE | SWP_ASYNCWINDOWPOS;
-        private const int WS_EX_TRANSPARENT = 0x00000020;
-        private const int GWL_EXSTYLE = (-20);
-
-        [DllImport("user32.dll")]
-        static extern int GetWindowLong(IntPtr hwnd, int index);
-        [DllImport("user32.dll")]
-        static extern int SetWindowLong(IntPtr hwnd, int index, int newStyle);
-        // Used to force black window on top of all others OS windows
-        [DllImport("user32.dll")]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
-
-        private string screenDeviceName = "";
-        private int screenNumber = -1;
-        private Screen currentScreen;
-        private string keyToUse;
-        private DispatcherTimer mouseCursorTimer = new DispatcherTimer();
-
-        private Storyboard sbClickHelp;
-        private Storyboard sbScreenDeviceName;
-        private Storyboard sbKeyboardHelp;
-
-        public int ScreenNumber { get => screenNumber; set => screenNumber = value; }
-        public string ScreenDeviceName { get => screenDeviceName; set => screenDeviceName = value; }
-        public string KeyToUse { get => keyToUse; set => keyToUse = value; }
-        public System.Windows.DpiScale currentDpi { get => getScreenDPI(); }
-
-        public BlackWindow()
+        InitializeComponent();
+        Monitor = monitor;
+        Handle = new WindowInteropHelper(this).EnsureHandle();
+        // Not in Alt+Tab, and never takes the keyboard from the application in use
+        SetWindowLong(Handle, GWL_EXSTYLE, GetWindowLong(Handle, GWL_EXSTYLE) | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
+        cursorTimer.Tick += (_, _) =>
         {
-            InitializeComponent();
-            updateScreenDeviceName();
-            this.DataContext = CommonData.dataInstance;
-            createAllStoryBoards();            
-        }
+            cursorTimer.Stop();
+            Cursor = Cursors.None;
+        };
+    }
 
-        public System.Windows.DpiScale getScreenDPI()
+    public void ApplyPreferences(UserPreferences preferences, string image, string shortcut)
+    {
+        Opacity = preferences.Opacity / 100.0;
+        spInfo.Visibility = preferences.ShowTextsOnBlackScreens ? Visibility.Visible : Visibility.Hidden;
+        tbKeyboardHelp.Text = shortcut.Length == 0 ? "" : string.Format(BlackScreens.Properties.Resources.useKeyToSwitch, shortcut);
+        tbClickHelp.Visibility = preferences.ClickThrough ? Visibility.Collapsed : Visibility.Visible;
+
+        // Zero: the mouse cursor never disappears
+        cursorTimer.Stop();
+        cursorTimer.Interval = TimeSpan.FromMilliseconds(Math.Max(0, preferences.MsDelayMouseCursorHide));
+        Cursor = Cursors.Arrow;
+
+        int style = GetWindowLong(Handle, GWL_EXSTYLE);
+        SetWindowLong(Handle, GWL_EXSTYLE, preferences.ClickThrough ? style | WS_EX_TRANSPARENT : style & ~WS_EX_TRANSPARENT);
+
+        if (image != currentImage)
         {
-            System.Windows.DpiScale tmpDpi = VisualTreeHelper.GetDpi(this as Visual);
-            return tmpDpi;
+            currentImage = image;
+            Background = LoadImage(image) ?? Brushes.Black;
         }
+    }
 
-        /// <summary>
-        /// Reset opacity of all information texts
-        /// </summary>
-        /// <param name="o">1 for showing normal text, 0 to hide it</param>
-        public void resetInfoOpacity(double o)
+    private static Brush? LoadImage(string image)
+    {
+        if (string.IsNullOrEmpty(image))
+            return null;
+        try
         {
-            tbClickHelp.Opacity = o;
-            tbScreenDeviceName.Opacity = o;
-            tbKeyboardHelp.Opacity = o;
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = BitmapCacheOption.OnLoad; // the file is not locked
+            bitmap.UriSource = new Uri(image);
+            bitmap.EndInit();
+            bitmap.Freeze();
+            return new ImageBrush(bitmap);
         }
-
-        public void HideWindow()
+        catch (Exception e) when (e is IOException or UriFormatException or NotSupportedException or UnauthorizedAccessException or ArgumentException or COMException)
         {
-            this.Hide();
+            Log.Write("Image not readable, black color used", e);
+            return null;
         }
+    }
 
-        /// <summary>
-        /// Update this BlackWindow Opacity parameter, level read in CommonData
-        /// </summary>
-        public void updateBlackWindowParams()
+    public void ShowOn(MonitorInfo monitor)
+    {
+        Monitor = monitor;
+        tbScreenName.Text = monitor.Name;
+        Place();
+        if (!IsVisible)
+            Show();
+        // Windows may resize the window when it enters a monitor with another scale
+        Place();
+        spInfo.BeginAnimation(OpacityProperty, new DoubleAnimation(1, 0, TimeSpan.FromSeconds(4.5)));
+    }
+
+    /// <summary>Real pixels: Left/Top/Width/Height of WPF depend on the scale of each monitor.</summary>
+    public void Place()
+    {
+        var b = Monitor.Bounds;
+        if (!SetWindowPos(Handle, HWND_TOPMOST, b.X, b.Y, b.Width, b.Height, SWP_NOACTIVATE))
+            Log.Write($"SetWindowPos error {Marshal.GetLastWin32Error()} on screen {Monitor.Number}");
+    }
+
+    public PixelRect ActualBounds => GetWindowRect(Handle, out var r) ? PixelRect.From(r) : default;
+
+    private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => Clicked?.Invoke();
+
+    public event Action? Clicked;
+
+    private void Window_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (cursorTimer.Interval > TimeSpan.Zero)
         {
-            this.Opacity = (Double)(CommonData.dataInstance.Opacity) / 100;
-            this.Activate();
-            setWindowsClickThrough(CommonData.dataInstance.ClickThrough);
-            string imageNameToUse = "";
-            switch (this.screenNumber)
-            {
-                case 1: imageNameToUse = CommonData.dataInstance.ImageFileNameScreen1; break;
-                case 2: imageNameToUse = CommonData.dataInstance.ImageFileNameScreen2; break;
-                case 3: imageNameToUse = CommonData.dataInstance.ImageFileNameScreen3; break;
-                case 4: imageNameToUse = CommonData.dataInstance.ImageFileNameScreen4; break;
-                case 5: imageNameToUse = CommonData.dataInstance.ImageFileNameScreen5; break;
-                case 6: imageNameToUse = CommonData.dataInstance.ImageFileNameScreen6; break;
-            }
-            if (!String.IsNullOrEmpty(imageNameToUse))
-            {
-                ImageBrush imageBrush = new ImageBrush(new BitmapImage(new Uri(imageNameToUse, UriKind.RelativeOrAbsolute)));
-                this.Background = imageBrush;
-            }
-            else
-            {
-                this.Background = new SolidColorBrush(System.Windows.Media.Colors.Black);
-            }
+            Cursor = Cursors.Arrow;
+            cursorTimer.Stop();
+            cursorTimer.Start();
         }
+    }
 
-        /// <summary>
-        /// Update the current device name (real screen name) of this window
-        /// </summary>
-        public void updateScreenDeviceName()
-        {
-            System.Windows.Interop.WindowInteropHelper wih = new System.Windows.Interop.WindowInteropHelper(this);
-            this.currentScreen = Screen.FromHandle(wih.Handle);
-            this.screenDeviceName = currentScreen.DeviceName;
-
-            if (ScreenNumber > -1) { 
-                PathDisplayTarget display = CommonData.dataInstance.findDisplayByScreenName(Screen.AllScreens[ScreenNumber-1].DeviceName);
-                this.screenDeviceName = Screen.AllScreens[ScreenNumber - 1].DeviceName;
-            }
-        }
-
-        private void putWindowsOnTop()
-        {
-            CommonData.dataInstance.LogToFile.Debug("BlackWindow.putWindowsOnTop()");
-            // Set BlackWindow top most against all others Microsoft Windows windows
-            System.Windows.Interop.WindowInteropHelper wih = new System.Windows.Interop.WindowInteropHelper(this);
-            bool res = SetWindowPos(wih.Handle, HWND_TOPMOST, 100, 100, 300, 300, TOPMOST_FLAGS);
-            CommonData.dataInstance.LogToFile.Debug("BlackWindow.putWindowsOnTop().SetWindowsPos() result = " + res);
-        }
-
-        private void Window_Loaded(object sender, RoutedEventArgs e)
-        {
-            CommonData.dataInstance.LogToFile.Debug("BlackWindow.Window_Loaded()");
-            setWindowsClickThrough(false);
-            updateScreenDeviceName();
-            mouseCursorTimer.Tick += mouseCursorTimerTick;
-            mouseCursorTimer.Interval = new TimeSpan(0, 0, 0, 0, 100);
-            putWindowsOnTop();
-        }
-
-        private void mouseCursorTimerTick(object sender, EventArgs e)
-        {
-            mouseCursorTimerMsCount += 100;
-            if (mouseCursorTimerMsCount > CommonData.dataInstance.MsDelayMouseCursorHide)
-            {
-                mouseCursorTimer.Stop();
-                this.blackWindow.Cursor = System.Windows.Input.Cursors.None;
-                mouseCursorTimerMsCount = 0;
-            }
-        }
-
-        private void setWindowsClickThrough(bool clickThrough)
-        {
-            System.Windows.Interop.WindowInteropHelper wih = new System.Windows.Interop.WindowInteropHelper(this);
-            var extendedStyle = GetWindowLong(wih.Handle, GWL_EXSTYLE);
-            if (clickThrough) // Allow mouse clickthrough on this window
-                SetWindowLong(wih.Handle, GWL_EXSTYLE, extendedStyle | WS_EX_TRANSPARENT);
-            else // Cancel mouse clickthrough
-                SetWindowLong(wih.Handle, GWL_EXSTYLE, 0);
-        }
-
-        private void spMain_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            CommonData.dataInstance.FParams.toggleShowHideWindow();
-        }
-
-        /// <summary>
-        /// Create all Story Boards for text information fading effect
-        /// </summary>
-        public void createAllStoryBoards()
-        {
-            sbClickHelp = buildStoryboard("tbClickHelp");
-            sbScreenDeviceName = buildStoryboard("tbScreenDeviceName");
-            sbKeyboardHelp = buildStoryboard("tbKeyboardHelp");
-
-            sbClickHelp.Completed += (s, a) => tbClickHelp.Opacity = 0;
-            sbScreenDeviceName.Completed += (s, a) => tbScreenDeviceName.Opacity = 0;
-            sbKeyboardHelp.Completed += (s, a) => tbKeyboardHelp.Opacity = 0;
-        }
-
-        /// <summary>
-        /// Launch text information fading effects
-        /// </summary>
-        public void launchInfoAnimation()
-        {
-            // Reset fading animation even if it's already launch
-            // Only solution that worked, from https://docs.microsoft.com/fr-fr/dotnet/framework/wpf/graphics-multimedia/how-to-set-a-property-after-animating-it-with-a-storyboard
-            sbClickHelp.Remove(tbClickHelp);
-            sbScreenDeviceName.Remove(tbScreenDeviceName);
-            sbKeyboardHelp.Remove(tbKeyboardHelp);
-
-            resetInfoOpacity(1.0);
-            createAllStoryBoards();
-
-            sbClickHelp.Begin(tbClickHelp, true);
-            sbScreenDeviceName.Begin(tbScreenDeviceName, true);
-            sbKeyboardHelp.Begin(tbKeyboardHelp, true);
-        }
-
-        public Storyboard buildStoryboard(String targetName)
-        {
-            DoubleAnimation da = new DoubleAnimation(1.0, 0.0, new Duration(TimeSpan.FromSeconds(4.5)));
-            Storyboard.SetTargetName(da, targetName);
-            da.FillBehavior = FillBehavior.Stop;
-            Storyboard.SetTargetProperty(da, new PropertyPath("Opacity"));
-            Storyboard sbResult = new Storyboard();
-            sbResult.Children.Add(da);
-
-            return sbResult;
-        }
-
-        /// <summary>
-        /// Set everything for showing proper information for this BlackWindows
-        /// </summary>
-        public void ShowWindow()
-        {
-            CommonData.dataInstance.LogToFile.Debug("BlackWindow.ShowWindow()");
-            this.tbKeyboardHelp.Text = this.KeyToUse;
-            updateScreenDeviceName();
-            this.tbScreenDeviceName.Text = CommonData.dataInstance.findDisplayByScreenName(this.screenDeviceName).FriendlyName;
-            Visibility vTexts = CommonData.dataInstance.HideTexts ? Visibility.Hidden : Visibility.Visible;
-            tbScreenDeviceName.Visibility = vTexts;
-            tbClickHelp.Visibility = vTexts;
-            tbKeyboardHelp.Visibility = vTexts;
-            this.Show();
-            this.Activate();
-            // Ensure that black Window is on top, even if Windows.Minized was used on main screen
-            putWindowsOnTop();
-            launchInfoAnimation();
-            // Trying to correct Windows system DPI scale for screens, but not working
-            // What worked is updating the app.manifest with 
-            // <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">unaware</dpiAwareness>
-            /*DpiScale currentDpi = this.getScreenDPI();
-            this.Height = this.Height / currentDpi.DpiScaleY;
-            this.Width = this.Width / currentDpi.DpiScaleX;*/
-        }
-
-        private void Window_MouseMove(object sender, System.Windows.Input.MouseEventArgs e)
-        {
-            // If mouse delay equal zero, then mouse is always showing
-            if (CommonData.dataInstance.MsDelayMouseCursorHide > 0)
-            {
-                this.blackWindow.Cursor = System.Windows.Input.Cursors.Arrow;
-                mouseCursorTimerMsCount = 0;
-                mouseCursorTimer.Stop();
-                mouseCursorTimer.Start();
-            }
-        }
+    protected override void OnClosed(EventArgs e)
+    {
+        cursorTimer.Stop();
+        base.OnClosed(e);
     }
 }
