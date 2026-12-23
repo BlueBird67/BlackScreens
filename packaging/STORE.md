@@ -1,24 +1,32 @@
 # Publier BlackScreens sur le Microsoft Store
 
-## Étapes
+Ce fichier est un mode d'emploi : il n'y a rien à y remplir. L'identité de l'application (nom, éditeur) est dans `store-identity.json`. Elle vient de Partner Center, page « Identité du produit », et ne change pas d'une version à l'autre.
 
-1. Créer le compte développeur individuel (gratuit) sur https://storedeveloper.microsoft.com
-2. Dans Partner Center, créer une application MSIX et réserver le nom.
-3. (Fait) Ouvrir « Identité du produit » et recopier les valeurs dans `store-identity.json` :
-   - `Name` : Package/Identity/Name
-   - `Publisher` : Package/Identity/Publisher (commence par `CN=`)
-   - `PublisherDisplayName` : Package/Properties/PublisherDisplayName
-   - `DisplayName` : le nom réservé
-   - `Provisional` : `false`
-4. Augmenter `<Version>` dans `BlackScreens.csproj` : le Store refuse deux fois le même numéro.
-5. `powershell -ExecutionPolicy Bypass -File packaging\build-msix.ps1`
-6. Envoyer le fichier `.msix` créé dans `artifacts\store`. Il n'est pas signé : le Store s'en charge.
-7. Remplir la fiche avec les textes ci-dessous, puis publier.
+## Fabriquer le paquet
 
-Adresse de confidentialité : https://github.com/BlueBird67/BlackScreens/blob/master/PRIVACY.md
-(elle existe seulement une fois `PRIVACY.md` envoyé sur `master`).
+    powershell -ExecutionPolicy Bypass -File packaging\build-msix.ps1
 
-Icône de la fiche : `Assets\StoreListing-300x300.png`. Au moins une capture d'écran est à fournir.
+Le fichier `.msix` est créé dans un nouveau dossier de `artifacts\store`. Il n'est pas signé : le Store s'en charge.
+
+## Première publication
+
+Dans Partner Center, ouvrir BlackScreens et commencer un envoi :
+
+1. Envoyer le fichier `.msix`.
+2. Donner l'adresse de confidentialité : https://github.com/BlueBird67/BlackScreens/blob/master/PRIVACY.md
+3. Remplir le questionnaire de classification par âge.
+4. Copier la justification de `runFullTrust` ci-dessous.
+5. Copier les fiches en français et en anglais ci-dessous.
+6. Ajouter au moins une capture d'écran, et l'icône `packaging\Assets\StoreListing-300x300.png`.
+7. Choisir le prix (gratuit) et la visibilité, puis envoyer.
+
+## Publier une mise à jour
+
+1. Augmenter `<Version>` dans `BlackScreens.csproj` : le Store refuse deux fois le même numéro.
+2. Compléter la liste des nouveautés dans `README.md` et `MainWindow.xaml`.
+3. Lancer les tests : `dotnet test tests/BlackScreens.Tests`
+4. Fabriquer le paquet.
+5. Dans Partner Center, créer une mise à jour, remplacer le paquet et indiquer les nouveautés.
 
 ## Justification de runFullTrust (demandée par le Store)
 
