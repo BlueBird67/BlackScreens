@@ -32,6 +32,7 @@ public class UserPreferences
     public int Opacity { get; set; } = 100;
     public bool ShowTextsOnBlackScreens { get; set; } = true;
     public bool ClickThrough { get; set; }
+    public bool BlockMouse { get; set; }
     public int MsDelayMouseCursorHide { get; set; } = 3000;
     public bool ReduceAppOnLaunch { get; set; }
     public bool FirstAppLaunch { get; set; } = true;

@@ -116,6 +116,10 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool GetCursorPos(out POINT point);
 
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetCursorPos(int x, int y);
+
     internal const uint MONITOR_DEFAULTTONEAREST = 2;
     internal const uint MONITORINFOF_PRIMARY = 1;
 

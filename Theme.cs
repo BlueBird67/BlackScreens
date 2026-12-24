@@ -36,6 +36,7 @@ public static class Theme
         Set("BaseBorderBrush", "#606060", "#A0A0A0");
         Set("LighterBaseBrush", "#222222", "#FFFFFF");
         Set("VeryLighterBaseBrush", "#555555", "#8A8A8A");
+        Set("ScreenOnBrush", "#3A6EA5", "#A9CBEC");
         SetGradient("ButtonBackgroundBrush", "#606060 #111111", "#FFFFFF #DADADA");
         SetGradient("ButtonBackgroundPressedBrush", "#111111 #606060", "#DADADA #FFFFFF");
     }

@@ -252,4 +252,22 @@
   <data name="themeWindows" xml:space="preserve">
     <value>Comme Windows</value>
   </data>
+  <data name="blockMouse" xml:space="preserve">
+    <value>Bloquer la souris</value>
+  </data>
+  <data name="blockMouseHelp" xml:space="preserve">
+    <value>La souris ne peut plus aller sur un écran éteint. Sans effet si les raccourcis sont désactivés.</value>
+  </data>
+  <data name="stateOff" xml:space="preserve">
+    <value>Éteint</value>
+  </data>
+  <data name="stateOn" xml:space="preserve">
+    <value>Allumé</value>
+  </data>
+  <data name="switchAllOff" xml:space="preserve">
+    <value>Tout éteindre</value>
+  </data>
+  <data name="switchAllOn" xml:space="preserve">
+    <value>Tout rallumer</value>
+  </data>
 </root>

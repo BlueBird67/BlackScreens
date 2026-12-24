@@ -18,6 +18,7 @@ public partial class App : Application
     private UserPreferences preferences = null!;
     private OverlayManager overlays = null!;
     private HotkeyService hotkeys = null!;
+    private readonly MouseGuard mouseGuard = new();
     private MainViewModel viewModel = null!;
     private MainWindow parameters = null!;
     private int displayChecksLeft;
@@ -78,6 +79,7 @@ public partial class App : Application
         viewModel.OptionChanged += () =>
         {
             overlays.ApplyPreferences();
+            UpdateMouseGuard();
             SaveSoon();
         };
         viewModel.HotkeyModeChanged += RegisterHotkeys;
@@ -182,7 +184,15 @@ public partial class App : Application
             .Concat(overlays.Monitors.Count > 1 ? [HotkeyService.KeepOnlyKey] : []));
         overlays.ApplyPreferences();
         UpdateScreenList();
+        UpdateMouseGuard();
     }
+
+    /// <summary>Never without a shortcut: the notification area may be on a screen that the mouse cannot reach.</summary>
+    private void UpdateMouseGuard() => mouseGuard.Update(preferences.BlockMouse && hotkeys.AnyRegistered,
+        overlays.Monitors.Where(m => !overlays.IsBlack(m)).Select(m => m.Bounds).ToList(),
+        overlays.Monitors.Where(overlays.IsBlack).Select(m => m.Bounds).ToList());
+
+    public string ActiveShortcut(int number) => ShortcutOf(number);
 
     private string ShortcutOf(int number) =>
         hotkeys.Conflicts.Contains(number) ? "" : HotkeyService.Describe(preferences.Hotkeys, number);
@@ -192,13 +202,16 @@ public partial class App : Application
     private void OnOverlaysChanged()
     {
         UpdateScreenList();
+        UpdateMouseGuard();
         parameters.OnBlackWindowsChanged(overlays.AnyBlack);
     }
 
     private void UpdateScreenList()
     {
         viewModel.Screens.Clear();
-        foreach (var monitor in overlays.Monitors)
+        var map = ScreenMap.Layout(overlays.Monitors.Select(m => m.Bounds).ToList(), 600, 90);
+        viewModel.SetMapSize(map);
+        foreach (var (monitor, tile) in overlays.Monitors.Zip(map))
         {
             viewModel.Screens.Add(new ScreenViewModel
             {
@@ -206,6 +219,7 @@ public partial class App : Application
                 Shortcut = HotkeyService.Describe(preferences.Hotkeys, monitor.Number),
                 HasConflict = hotkeys.Conflicts.Contains(monitor.Number),
                 IsBlack = overlays.IsBlack(monitor),
+                MapTile = tile,
                 IsKept = overlays.KeptId == monitor.Id,
                 CanBeKept = overlays.Monitors.Count > 1,
                 Appearance = KnownOf(monitor).Appearance,
@@ -244,6 +258,10 @@ public partial class App : Application
 
     public void ToggleScreen(MonitorInfo monitor) => overlays.Toggle(monitor.Number);
 
+    public bool AllScreensBlack => overlays.AllBlack;
+
+    public void ToggleAllScreens() => overlays.ToggleAll();
+
     public void KeepOnlyScreen(MonitorInfo monitor) => overlays.KeepOnly(monitor.Id);
 
     public void SetAppearance(MonitorInfo monitor, ScreenAppearance appearance)
@@ -280,6 +298,7 @@ public partial class App : Application
         SystemEvents.PowerModeChanged -= OnPowerModeChanged;
         SystemEvents.UserPreferenceChanged -= OnWindowsPreferenceChanged;
         displayTimer.Stop();
+        mouseGuard.Update(false, [], []);
         hotkeys.Dispose();
         overlays.CloseAll();
         SaveNow();

@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Windows;
 using System.Windows.Media;
 using BlackScreens.Properties;
 
@@ -17,6 +18,12 @@ public sealed class ScreenViewModel
     public Brush? Preview { get; init; }
     public bool IsKept { get; init; }
     public bool CanBeKept { get; init; }
+    /// <summary>Position in the drawing of the screens.</summary>
+    public Rect MapTile { get; init; }
+
+    public string State => IsBlack ? Resources.stateOff : Resources.stateOn;
+    public string MapHelp => $"{SwitchLabel} {Name}{(Shortcut.Length > 0 && !HasConflict ? $" ({Shortcut})" : "")}";
+    public Brush OffTextBrush => Appearance.NeedsDarkText ? Brushes.Black : Brushes.White;
 
     public string Name => $"{Monitor.Number}. {Monitor.Name}";
     public string ShortcutText => HasConflict ? string.Format(Resources.shortcutUnavailable, Shortcut) : Shortcut;
@@ -42,6 +49,21 @@ public sealed class MainViewModel(UserPreferences preferences, string preference
     public event Action? ThemeChanged;
 
     public ObservableCollection<ScreenViewModel> Screens { get; } = [];
+
+    public double MapWidth { get; private set; }
+    public double MapHeight { get; private set; }
+    public bool HasMap { get; private set; }
+
+    /// <summary>With a single screen, the drawing would be useless.</summary>
+    public void SetMapSize(IReadOnlyList<Rect> tiles)
+    {
+        MapWidth = tiles.Count == 0 ? 0 : tiles.Max(t => t.Right);
+        MapHeight = tiles.Count == 0 ? 0 : tiles.Max(t => t.Bottom);
+        HasMap = tiles.Count > 1;
+        Notify(nameof(MapWidth));
+        Notify(nameof(MapHeight));
+        Notify(nameof(HasMap));
+    }
 
     public string OptionFileLocation => preferencesFile;
 
@@ -108,6 +130,12 @@ public sealed class MainViewModel(UserPreferences preferences, string preference
     {
         get => preferences.ClickThrough;
         set { preferences.ClickThrough = value; NotifyOption(); }
+    }
+
+    public bool BlockMouse
+    {
+        get => preferences.BlockMouse;
+        set { preferences.BlockMouse = value; NotifyOption(); }
     }
 
     public bool ReduceAppOnLaunch

@@ -144,6 +144,53 @@
             </Button>
         </Grid>
 
+        <!-- Screens placed as in Windows: a click switches one off or on -->
+        <ItemsControl ItemsSource="{Binding Screens}" Width="{Binding MapWidth}" Height="{Binding MapHeight}" Margin="0 14 0 4" HorizontalAlignment="Center" Focusable="False"
+                      Visibility="{Binding HasMap, Converter={StaticResource BoolToVisibility}}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="{Binding MapTile.X}"/>
+                    <Setter Property="Canvas.Top" Value="{Binding MapTile.Y}"/>
+                    <Setter Property="Width" Value="{Binding MapTile.Width}"/>
+                    <Setter Property="Height" Value="{Binding MapTile.Height}"/>
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Click="Switch_Click" Margin="2" Cursor="Hand" ToolTip="{Binding MapHelp}" AutomationProperties.Name="{Binding MapHelp}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="tile" Background="{DynamicResource ScreenOnBrush}" BorderBrush="{DynamicResource BaseBorderBrush}" BorderThickness="2" CornerRadius="3">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="number" Text="{Binding Monitor.Number}" FontSize="22" HorizontalAlignment="Center" Foreground="{DynamicResource TextBrush}"/>
+                                        <TextBlock x:Name="state" Text="{Binding State}" FontSize="11" HorizontalAlignment="Center" Foreground="{DynamicResource TextBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsBlack}" Value="True">
+                                        <Setter TargetName="tile" Property="Background" Value="{Binding Preview}"/>
+                                        <Setter TargetName="number" Property="Foreground" Value="{Binding OffTextBrush}"/>
+                                        <Setter TargetName="state" Property="Foreground" Value="{Binding OffTextBrush}"/>
+                                    </DataTrigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="tile" Property="BorderBrush" Value="{DynamicResource TextBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                        <Setter TargetName="tile" Property="BorderBrush" Value="{DynamicResource TextBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
         <!-- One block per connected screen -->
         <ItemsControl ItemsSource="{Binding Screens}" Margin="0 10 0 0" Focusable="False">
             <ItemsControl.ItemsPanel>
@@ -204,6 +251,9 @@
             <CheckBox Margin="0 0 35 8" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding ClickThrough}">
                 <TextBlock Text="{x:Static rs:Resources.allowClickThrough}" Margin="6 0 0 0"/>
             </CheckBox>
+            <CheckBox Margin="0 0 35 8" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding BlockMouse}" ToolTip="{x:Static rs:Resources.blockMouseHelp}">
+                <TextBlock Text="{x:Static rs:Resources.blockMouse}" Margin="6 0 0 0"/>
+            </CheckBox>
             <CheckBox Margin="0 0 35 8" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding ReduceAppOnLaunch}">
                 <TextBlock Text="{x:Static rs:Resources.hideOnTaskbarOnStart}" Margin="6 0 0 0"/>
             </CheckBox>
@@ -251,6 +301,8 @@
                         <Paragraph Margin="0" xml:space="preserve">      - "Only this one": switch off all the other screens, then go back to the previous state</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Black, a color or an image for each screen. Images are no longer distorted</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - Light or dark theme</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      - "Block the mouse" option: it cannot go on a screen switched off (issue 8)</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      - Clickable map of the screens, and screens in the menu of the moon icon</Paragraph>
                         <Paragraph Margin="0" FontWeight="Bold">v1.15.1 (24/12/2026)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - "Set image" link works again</Paragraph>
                         <Paragraph Margin="0" FontWeight="Bold">v1.15 (23/12/2026)</Paragraph>
@@ -289,7 +341,7 @@
         <tb:TaskbarIcon x:Name="notifyIcon" ToolTipText="BlackScreens" IconSource="/moon.ico" MenuActivation="RightClick"
                         TrayLeftMouseDown="NotifyIcon_TrayLeftMouseDown" TrayRightMouseDown="NotifyIcon_TrayRightMouseDown">
             <tb:TaskbarIcon.ContextMenu>
-                <ContextMenu>
+                <ContextMenu x:Name="trayMenu">
                     <MenuItem Header="{x:Static rs:Resources.showParameters}" Name="miShowHideParameters" Click="ShowHideParameters_Click"/>
                     <MenuItem Header="{x:Static rs:Resources.about}" Click="About_Click"/>
                     <Separator/>

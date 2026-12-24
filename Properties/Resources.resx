@@ -252,4 +252,22 @@
   <data name="themeWindows" xml:space="preserve">
     <value>Like Windows</value>
   </data>
+  <data name="blockMouse" xml:space="preserve">
+    <value>Block the mouse</value>
+  </data>
+  <data name="blockMouseHelp" xml:space="preserve">
+    <value>The mouse cannot go on a screen switched off. No effect if the shortcuts are disabled.</value>
+  </data>
+  <data name="stateOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="stateOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="switchAllOff" xml:space="preserve">
+    <value>Switch all off</value>
+  </data>
+  <data name="switchAllOn" xml:space="preserve">
+    <value>Switch all on</value>
+  </data>
 </root>

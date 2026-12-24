@@ -22,6 +22,8 @@ public sealed class HotkeyService : IDisposable
     /// <summary>Digits already taken by another application.</summary>
     public HashSet<int> Conflicts { get; } = [];
 
+    public bool AnyRegistered => registered.Count > 0;
+
     public HotkeyService()
     {
         window = new HwndSource(new HwndSourceParameters("BlackScreensHotkeys") { ParentWindow = HWND_MESSAGE, WindowStyle = 0 });

@@ -374,5 +374,47 @@ namespace BlackScreens.Properties {
                 return ResourceManager.GetString("themeWindows", resourceCulture);
             }
         }
+
+        /// <summary>Block the mouse</summary>
+        public static string blockMouse {
+            get {
+                return ResourceManager.GetString("blockMouse", resourceCulture);
+            }
+        }
+
+        /// <summary>The mouse cannot go on a screen switched off. No effect if the shortcuts are disabled.</summary>
+        public static string blockMouseHelp {
+            get {
+                return ResourceManager.GetString("blockMouseHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>Off</summary>
+        public static string stateOff {
+            get {
+                return ResourceManager.GetString("stateOff", resourceCulture);
+            }
+        }
+
+        /// <summary>On</summary>
+        public static string stateOn {
+            get {
+                return ResourceManager.GetString("stateOn", resourceCulture);
+            }
+        }
+
+        /// <summary>Switch all off</summary>
+        public static string switchAllOff {
+            get {
+                return ResourceManager.GetString("switchAllOff", resourceCulture);
+            }
+        }
+
+        /// <summary>Switch all on</summary>
+        public static string switchAllOn {
+            get {
+                return ResourceManager.GetString("switchAllOn", resourceCulture);
+            }
+        }
     }
 }

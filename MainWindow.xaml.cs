@@ -189,8 +189,50 @@ public partial class MainWindow : Window
 
     private void NotifyIcon_TrayLeftMouseDown(object sender, RoutedEventArgs e) => ToggleVisibility();
 
-    private void NotifyIcon_TrayRightMouseDown(object sender, RoutedEventArgs e) =>
+    private void NotifyIcon_TrayRightMouseDown(object sender, RoutedEventArgs e)
+    {
         miShowHideParameters.Header = IsVisible ? Strings.hideParameters : Strings.showParameters;
+        FillTrayMenu();
+    }
+
+    private readonly List<Control> trayScreenItems = [];
+
+    /// <summary>Rebuilt each time: the screens, their state and their shortcuts may have changed.</summary>
+    public void FillTrayMenu()
+    {
+        foreach (var item in trayScreenItems)
+            trayMenu.Items.Remove(item);
+        trayScreenItems.Clear();
+
+        MenuItem Item(string label, Action? action, string shortcut = "")
+        {
+            var item = new MenuItem { Header = new TextBlock { Text = label }, InputGestureText = shortcut };
+            if (action != null)
+                item.Click += (_, _) => action();
+            return item;
+        }
+
+        var screens = ((MainViewModel)DataContext).Screens.ToList();
+        foreach (var screen in screens)
+            trayScreenItems.Add(Item($"{screen.SwitchLabel} {screen.Name}", () => app.ToggleScreen(screen.Monitor), screen.HasConflict ? "" : screen.Shortcut));
+        if (screens.Count > 1)
+        {
+            trayScreenItems.Add(Item(app.AllScreensBlack ? Strings.switchAllOn : Strings.switchAllOff, app.ToggleAllScreens, app.ActiveShortcut(0)));
+            trayScreenItems.Add(new Separator());
+            if (screens.FirstOrDefault(s => s.IsKept) is { } kept)
+                trayScreenItems.Add(Item(Strings.restoreScreens, () => app.KeepOnlyScreen(kept.Monitor), app.ActiveShortcut(HotkeyService.KeepOnlyKey)));
+            else
+            {
+                var keep = Item(Strings.keepOnly, null);
+                foreach (var screen in screens)
+                    keep.Items.Add(Item(screen.Name, () => app.KeepOnlyScreen(screen.Monitor)));
+                trayScreenItems.Add(keep);
+            }
+        }
+        trayScreenItems.Add(new Separator());
+        for (int i = 0; i < trayScreenItems.Count; i++)
+            trayMenu.Items.Insert(i, trayScreenItems[i]);
+    }
 
     private void ShowHideParameters_Click(object sender, RoutedEventArgs e) => ToggleVisibility();
 

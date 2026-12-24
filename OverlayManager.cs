@@ -43,6 +43,8 @@ public sealed class OverlayManager
 
     public bool AnyBlack => overlays.Count > 0;
 
+    public bool AllBlack => Monitors.Count > 0 && Monitors.All(IsBlack);
+
     public void Toggle(int number)
     {
         var monitor = Monitors.FirstOrDefault(m => m.Number == number);

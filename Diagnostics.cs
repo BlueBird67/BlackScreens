@@ -23,7 +23,7 @@ public static class Diagnostics
         var text = new StringBuilder();
         text.AppendLine($"BlackScreens {Version}");
         text.AppendLine($"{RuntimeInformation.OSDescription} {RuntimeInformation.OSArchitecture}, {RuntimeInformation.FrameworkDescription}");
-        text.AppendLine($"Options: opacity={preferences.Opacity} texts={preferences.ShowTextsOnBlackScreens} clickThrough={preferences.ClickThrough} hiddenStart={preferences.ReduceAppOnLaunch} theme={preferences.Theme}");
+        text.AppendLine($"Options: opacity={preferences.Opacity} texts={preferences.ShowTextsOnBlackScreens} clickThrough={preferences.ClickThrough} blockMouse={preferences.BlockMouse} hiddenStart={preferences.ReduceAppOnLaunch} theme={preferences.Theme}");
         text.AppendLine($"Packaged: {StartupService.IsPackaged}");
         text.AppendLine($"Shortcuts: {hotkeys.Mode}, refused: {(hotkeys.Conflicts.Count == 0 ? "none" : string.Join(", ", hotkeys.Conflicts.Order()))}");
         text.AppendLine();
