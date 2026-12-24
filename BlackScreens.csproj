@@ -15,7 +15,7 @@
     <NeutralLanguage>en</NeutralLanguage>
     <SatelliteResourceLanguages>en;fr</SatelliteResourceLanguages>
     <!-- Seul endroit ou changer la version -->
-    <Version>1.15.1</Version>
+    <Version>1.16.0-beta1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>BlackScreens</Product>
     <Company>BlueBird</Company>

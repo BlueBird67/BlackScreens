@@ -10,12 +10,20 @@ public static class Diagnostics
     public static string Version { get; } =
         typeof(Diagnostics).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "?";
 
+    /// <summary>Never the image name: it may be private.</summary>
+    private static string DescribeAppearance(KnownMonitor? monitor) => monitor?.Appearance switch
+    {
+        { Image.Length: > 0 } => "image",
+        { Color.Length: > 0 } a => a.Color,
+        _ => "black"
+    };
+
     public static string Build(UserPreferences preferences, OverlayManager overlays, HotkeyService hotkeys)
     {
         var text = new StringBuilder();
         text.AppendLine($"BlackScreens {Version}");
         text.AppendLine($"{RuntimeInformation.OSDescription} {RuntimeInformation.OSArchitecture}, {RuntimeInformation.FrameworkDescription}");
-        text.AppendLine($"Options: opacity={preferences.Opacity} texts={preferences.ShowTextsOnBlackScreens} clickThrough={preferences.ClickThrough} hiddenStart={preferences.ReduceAppOnLaunch}");
+        text.AppendLine($"Options: opacity={preferences.Opacity} texts={preferences.ShowTextsOnBlackScreens} clickThrough={preferences.ClickThrough} hiddenStart={preferences.ReduceAppOnLaunch} theme={preferences.Theme}");
         text.AppendLine($"Packaged: {StartupService.IsPackaged}");
         text.AppendLine($"Shortcuts: {hotkeys.Mode}, refused: {(hotkeys.Conflicts.Count == 0 ? "none" : string.Join(", ", hotkeys.Conflicts.Order()))}");
         text.AppendLine();
@@ -27,7 +35,7 @@ public static class Diagnostics
             text.AppendLine($"- number {known?.Number.ToString() ?? "NOT DETECTED"}, \"{current.Name}\", {current.DeviceName}, {current.Bounds}, {current.ScalePercent} %{(current.IsPrimary ? ", main" : "")}");
             text.AppendLine($"  id {current.Id}");
             if (known != null)
-                text.AppendLine($"  state: {overlays.Describe(known)}, image: {(preferences.Monitors.Any(k => k.Id == known.Id && k.Image.Length > 0) ? "yes" : "no")}");
+                text.AppendLine($"  state: {overlays.Describe(known)}, {(known.Id == overlays.KeptId ? "only one kept, " : "")}appearance: {DescribeAppearance(preferences.Monitors.FirstOrDefault(k => k.Id == known.Id))}");
         }
         text.AppendLine();
         text.AppendLine("Last events:");

@@ -20,6 +20,7 @@ public sealed class OverlayManager
     private readonly Dictionary<string, Overlay> overlays = [];
     /// <summary>Screens the user wants black. Kept while a monitor is unplugged or asleep.</summary>
     private readonly HashSet<string> wanted = [];
+    private HashSet<string> wantedBeforeKept = [];
     private readonly HashSet<string> loggedIntruders = [];
 
     public IReadOnlyList<MonitorInfo> Monitors { get; private set; } = [];
@@ -49,6 +50,7 @@ public sealed class OverlayManager
             return;
         if (!wanted.Remove(monitor.Id))
             wanted.Add(monitor.Id);
+        ForgetKept();
         Synchronize();
     }
 
@@ -60,7 +62,54 @@ public sealed class OverlayManager
             wanted.Clear();
         else
             wanted.UnionWith(Monitors.Select(m => m.Id));
+        ForgetKept();
         Synchronize();
+    }
+
+    /// <summary>The only screen kept on, or null.</summary>
+    public string? KeptId { get; private set; }
+
+    /// <summary>Switch off all the other screens. The same screen a second time: back to the previous state.</summary>
+    public void KeepOnly(string id)
+    {
+        if (id == KeptId)
+        {
+            RestoreBeforeKept();
+            return;
+        }
+        if (Monitors.All(m => m.Id != id) || Monitors.Count < 2)
+            return;
+        // From one kept screen to another: the state before the first one stays the one to restore
+        if (KeptId == null)
+            wantedBeforeKept = [.. wanted];
+        KeptId = id;
+        wanted.UnionWith(Monitors.Select(m => m.Id));
+        wanted.Remove(id);
+        Synchronize();
+    }
+
+    /// <summary>For the shortcut: keep this screen, or go back wherever the mouse is.</summary>
+    public void ToggleKeepOnly(string id)
+    {
+        if (KeptId == null)
+            KeepOnly(id);
+        else
+            RestoreBeforeKept();
+    }
+
+    private void RestoreBeforeKept()
+    {
+        wanted.Clear();
+        wanted.UnionWith(wantedBeforeKept);
+        ForgetKept();
+        Synchronize();
+    }
+
+    /// <summary>The user switched a screen: the previous state has no meaning anymore.</summary>
+    private void ForgetKept()
+    {
+        KeptId = null;
+        wantedBeforeKept = [];
     }
 
     public void UpdateMonitors(IReadOnlyList<MonitorInfo> monitors)

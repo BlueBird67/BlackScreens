@@ -7,10 +7,14 @@ namespace BlackScreensWPF;
 /// <summary>Global shortcuts declared to Windows. The application never sees any other key.</summary>
 public sealed class HotkeyService : IDisposable
 {
+    /// <summary>Not a digit: the key at the left of 1, to keep only one screen.</summary>
+    public const int KeepOnlyKey = 100;
+    private const uint LeftOfOneScanCode = 0x29;
+
     private readonly HwndSource window;
     private readonly HashSet<int> registered = [];
 
-    /// <summary>Digit pressed with the chosen keys (0 for all screens).</summary>
+    /// <summary>Digit pressed with the chosen keys (0 for all screens), or KeepOnlyKey.</summary>
     public event Action<int>? Pressed;
 
     public HotkeyMode Mode { get; private set; } = HotkeyMode.None;
@@ -24,7 +28,7 @@ public sealed class HotkeyService : IDisposable
         window.AddHook(WndProc);
     }
 
-    /// <summary>Replace all the shortcuts. Digits above 9 are ignored.</summary>
+    /// <summary>Replace all the shortcuts. Digits above 9 are ignored, except KeepOnlyKey.</summary>
     public void Register(HotkeyMode mode, IEnumerable<int> digits)
     {
         Clear();
@@ -39,10 +43,11 @@ public sealed class HotkeyService : IDisposable
         if (modifiers == 0)
             return;
 
-        foreach (int digit in digits.Where(d => d is >= 0 and <= 9).Distinct())
+        foreach (int digit in digits.Where(d => d is >= 0 and <= 9 or KeepOnlyKey).Distinct())
         {
             // The virtual key codes of the top row digits are the characters '0' to '9', on every keyboard layout
-            if (RegisterHotKey(window.Handle, digit, modifiers | MOD_NOREPEAT, (uint)('0' + digit)))
+            uint key = digit == KeepOnlyKey ? MapVirtualKey(LeftOfOneScanCode, MAPVK_VSC_TO_VK) : (uint)('0' + digit);
+            if (key != 0 && RegisterHotKey(window.Handle, digit, modifiers | MOD_NOREPEAT, key))
                 registered.Add(digit);
             else
             {
@@ -54,12 +59,22 @@ public sealed class HotkeyService : IDisposable
 
     public static string Describe(HotkeyMode mode, int digit) => mode switch
     {
-        _ when digit > 9 => "",
-        HotkeyMode.Alt => $"Alt+{digit}",
-        HotkeyMode.AltShift => $"Alt+Shift+{digit}",
-        HotkeyMode.CtrlShift => $"Ctrl+Shift+{digit}",
+        _ when digit is > 9 and not KeepOnlyKey => "",
+        HotkeyMode.Alt => $"Alt+{KeyName(digit)}",
+        HotkeyMode.AltShift => $"Alt+Shift+{KeyName(digit)}",
+        HotkeyMode.CtrlShift => $"Ctrl+Shift+{KeyName(digit)}",
         _ => ""
     };
+
+    /// <summary>The key at the left of 1 depends on the keyboard: ² in French, ` in English (US).</summary>
+    private static string KeyName(int digit)
+    {
+        if (digit != KeepOnlyKey)
+            return digit.ToString();
+        // The high bit only says that it is a dead key
+        char name = (char)(MapVirtualKey(MapVirtualKey(LeftOfOneScanCode, MAPVK_VSC_TO_VK), MAPVK_VK_TO_CHAR) & 0xFFFF);
+        return name > ' ' ? name.ToString() : "²";
+    }
 
     private void Clear()
     {

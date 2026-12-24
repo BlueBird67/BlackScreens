@@ -2,9 +2,12 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
 using Microsoft.Win32;
 using static BlackScreensWPF.NativeMethods;
 using Strings = BlackScreens.Properties.Resources;
@@ -87,21 +90,62 @@ public partial class MainWindow : Window
 
     private void Switch_Click(object sender, RoutedEventArgs e) => app.ToggleScreen(ScreenOf(sender).Monitor);
 
-    private void Image_Click(object sender, RoutedEventArgs e)
+    private void KeepOnly_Click(object sender, RoutedEventArgs e) => app.KeepOnlyScreen(ScreenOf(sender).Monitor);
+
+    private void Appearance_Click(object sender, RoutedEventArgs e)
     {
-        var screen = ScreenOf(sender);
-        if (screen.Image.Length > 0)
+        var menu = BuildAppearanceMenu(ScreenOf(sender));
+        menu.PlacementTarget = (UIElement)sender;
+        menu.Placement = PlacementMode.Bottom;
+        menu.IsOpen = true;
+    }
+
+    public ContextMenu BuildAppearanceMenu(ScreenViewModel screen)
+    {
+        var current = screen.Appearance;
+        (string Color, string Label)[] colors =
+        [
+            ("", Strings.colorBlack), ("#404040", Strings.colorGray), ("#FFFFFF", Strings.colorWhite), ("#8B1A1A", Strings.colorRed),
+            ("#B5651D", Strings.colorOrange), ("#1E5631", Strings.colorGreen), ("#1B3A6B", Strings.colorBlue), ("#4B2A6B", Strings.colorPurple)
+        ];
+        var menu = new ContextMenu();
+
+        void Add(string label, bool isCurrent, Brush? swatch, Action action)
         {
-            app.SetImage(screen.Monitor, "");
-            return;
+            var item = new MenuItem { Header = label, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal };
+            if (swatch != null)
+                item.Icon = new Border { Width = 16, Height = 16, Background = swatch, BorderBrush = Brushes.Gray, BorderThickness = new Thickness(1) };
+            item.Click += (_, _) => action();
+            menu.Items.Add(item);
         }
+
+        foreach (var (color, label) in colors)
+        {
+            var appearance = new ScreenAppearance(color, "");
+            Add(label, appearance == current, appearance.ToBrush(), () => app.SetAppearance(screen.Monitor, appearance));
+        }
+        bool isOther = current.Image.Length == 0 && colors.All(c => c.Color != current.Color);
+        Add(Strings.colorOther, isOther, isOther ? current.ToBrush() : null, () => ChooseColor(screen));
+        menu.Items.Add(new Separator());
+        Add(Strings.setImage, current.Image.Length > 0, null, () => ChooseImage(screen));
+        return menu;
+    }
+
+    private void ChooseColor(ScreenViewModel screen)
+    {
+        if (ColorDialog.Show(new WindowInteropHelper(this).Handle, screen.Appearance.ParsedColor) is { } color)
+            app.SetAppearance(screen.Monitor, new ScreenAppearance(ScreenAppearance.ToText(color), ""));
+    }
+
+    private void ChooseImage(ScreenViewModel screen)
+    {
         var dialog = new OpenFileDialog
         {
             Filter = Strings.imageFiles + "|*.png;*.jpg;*.jpeg;*.bmp",
             Title = screen.Name
         };
         if (dialog.ShowDialog(this) == true)
-            app.SetImage(screen.Monitor, dialog.FileName);
+            app.SetAppearance(screen.Monitor, new ScreenAppearance("", dialog.FileName));
     }
 
     // ---- Other actions ----

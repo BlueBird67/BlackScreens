@@ -9,6 +9,8 @@ public readonly record struct PixelRect(int X, int Y, int Width, int Height)
     public bool Intersects(PixelRect other) =>
         X < other.X + other.Width && other.X < X + Width && Y < other.Y + other.Height && other.Y < Y + Height;
 
+    public bool Contains(int x, int y) => x >= X && x < X + Width && y >= Y && y < Y + Height;
+
     internal static PixelRect From(RECT r) => new(r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top);
 
     public override string ToString() => $"X={X} Y={Y} {Width}x{Height}";
@@ -51,6 +53,12 @@ public sealed record MonitorInfo(string Id, string DeviceName, string Name, Pixe
         EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, Add, IntPtr.Zero);
         return result;
     }
+
+    /// <summary>The monitor of this list where the mouse is, or the main one.</summary>
+    public static MonitorInfo? UnderMouse(IReadOnlyList<MonitorInfo> monitors) =>
+        (GetCursorPos(out var p) ? monitors.FirstOrDefault(m => m.Bounds.Contains(p.X, p.Y)) : null)
+        ?? monitors.FirstOrDefault(m => m.IsPrimary)
+        ?? monitors.FirstOrDefault();
 
     /// <summary>Windows name of the monitor showing this window.</summary>
     public static string DeviceNameOf(IntPtr hwnd)

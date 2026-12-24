@@ -17,7 +17,7 @@ public class ParametersWindowTests
                 var screen = new ScreenViewModel
                 {
                     Monitor = new MonitorInfo("id", "D1", "Screen", new PixelRect(0, 0, 100, 60), 100, true) { Number = 1 },
-                    Shortcut = "", HasConflict = false, IsBlack = false, Image = ""
+                    Shortcut = "", HasConflict = false, IsBlack = false, Appearance = ScreenAppearance.Black
                 };
                 var link = new Hyperlink(new Run("image"));
                 var button = new Button();

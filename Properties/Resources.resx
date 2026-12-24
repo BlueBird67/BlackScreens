@@ -163,7 +163,7 @@
     <value>Opacity</value>
   </data>
   <data name="setImage" xml:space="preserve">
-    <value>Set image</value>
+    <value>Set image...</value>
   </data>
   <data name="shortcuts" xml:space="preserve">
     <value>Shortcuts</value>
@@ -176,9 +176,6 @@
   </data>
   <data name="showParameters" xml:space="preserve">
     <value>Show parameters</value>
-  </data>
-  <data name="stopUsingImage" xml:space="preserve">
-    <value>Stop using image</value>
   </data>
   <data name="switchOff" xml:space="preserve">
     <value>Switch off</value>
@@ -203,5 +200,56 @@
   </data>
   <data name="startWithWindows" xml:space="preserve">
     <value>Start with Windows</value>
+  </data>
+  <data name="appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="colorBlack" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="colorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="colorGray" xml:space="preserve">
+    <value>Gray</value>
+  </data>
+  <data name="colorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="colorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="colorOther" xml:space="preserve">
+    <value>Other color...</value>
+  </data>
+  <data name="colorPurple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="colorRed" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="colorWhite" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="keepOnly" xml:space="preserve">
+    <value>Only this one</value>
+  </data>
+  <data name="keepOnlyShortcut" xml:space="preserve">
+    <value>{0}: only the screen under the mouse</value>
+  </data>
+  <data name="restoreScreens" xml:space="preserve">
+    <value>Go back</value>
+  </data>
+  <data name="theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="themeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="themeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="themeWindows" xml:space="preserve">
+    <value>Like Windows</value>
   </data>
 </root>

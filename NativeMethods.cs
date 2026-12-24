@@ -74,7 +74,47 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool UnregisterHotKey(IntPtr hwnd, int id);
 
+    internal const uint MAPVK_VK_TO_CHAR = 2;
+    internal const uint MAPVK_VSC_TO_VK = 1;
+
+    [DllImport("user32.dll", EntryPoint = "MapVirtualKeyW")]
+    internal static extern uint MapVirtualKey(uint code, uint mapType);
+
+    // ---- Color choice ----
+
+    internal const int CC_RGBINIT = 0x1;
+    internal const int CC_FULLOPEN = 0x2;
+    internal const int CC_ANYCOLOR = 0x100;
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct CHOOSECOLOR
+    {
+        public int Size;
+        public IntPtr Owner;
+        public IntPtr Instance;
+        public int Result;
+        public IntPtr CustomColors;
+        public int Flags;
+        public IntPtr CustomData;
+        public IntPtr Hook;
+        public IntPtr TemplateName;
+    }
+
+    [DllImport("comdlg32.dll", EntryPoint = "ChooseColorW")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool ChooseColor(ref CHOOSECOLOR request);
+
     // ---- Monitors ----
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct POINT
+    {
+        public int X, Y;
+    }
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetCursorPos(out POINT point);
 
     internal const uint MONITOR_DEFAULTTONEAREST = 2;
     internal const uint MONITORINFOF_PRIMARY = 1;

@@ -57,6 +57,10 @@ No data is collected, and the application does not use the Internet. See [PRIVAC
 
 ## Versions
 
+- v1.16 (in preparation)
+  - "Only this one": switch off all the other screens, then go back to the previous state
+  - Black, a color or an image for each screen. Images are no longer distorted
+  - Light or dark theme
 - v1.15.1 (24/12/2026)
   - "Set image" link works again
 - v1.15 (23/12/2026)

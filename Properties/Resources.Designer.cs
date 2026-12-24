@@ -200,13 +200,6 @@ namespace BlackScreens.Properties {
             }
         }
 
-        /// <summary>Stop using image</summary>
-        public static string stopUsingImage {
-            get {
-                return ResourceManager.GetString("stopUsingImage", resourceCulture);
-            }
-        }
-
         /// <summary>Switch off</summary>
         public static string switchOff {
             get {
@@ -260,6 +253,125 @@ namespace BlackScreens.Properties {
         public static string startWithWindows {
             get {
                 return ResourceManager.GetString("startWithWindows", resourceCulture);
+            }
+        }
+
+        /// <summary>Appearance</summary>
+        public static string appearance {
+            get {
+                return ResourceManager.GetString("appearance", resourceCulture);
+            }
+        }
+
+        /// <summary>Black</summary>
+        public static string colorBlack {
+            get {
+                return ResourceManager.GetString("colorBlack", resourceCulture);
+            }
+        }
+
+        /// <summary>Blue</summary>
+        public static string colorBlue {
+            get {
+                return ResourceManager.GetString("colorBlue", resourceCulture);
+            }
+        }
+
+        /// <summary>Gray</summary>
+        public static string colorGray {
+            get {
+                return ResourceManager.GetString("colorGray", resourceCulture);
+            }
+        }
+
+        /// <summary>Green</summary>
+        public static string colorGreen {
+            get {
+                return ResourceManager.GetString("colorGreen", resourceCulture);
+            }
+        }
+
+        /// <summary>Orange</summary>
+        public static string colorOrange {
+            get {
+                return ResourceManager.GetString("colorOrange", resourceCulture);
+            }
+        }
+
+        /// <summary>Other color...</summary>
+        public static string colorOther {
+            get {
+                return ResourceManager.GetString("colorOther", resourceCulture);
+            }
+        }
+
+        /// <summary>Purple</summary>
+        public static string colorPurple {
+            get {
+                return ResourceManager.GetString("colorPurple", resourceCulture);
+            }
+        }
+
+        /// <summary>Red</summary>
+        public static string colorRed {
+            get {
+                return ResourceManager.GetString("colorRed", resourceCulture);
+            }
+        }
+
+        /// <summary>White</summary>
+        public static string colorWhite {
+            get {
+                return ResourceManager.GetString("colorWhite", resourceCulture);
+            }
+        }
+
+        /// <summary>Only this one</summary>
+        public static string keepOnly {
+            get {
+                return ResourceManager.GetString("keepOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>{0}: only the screen under the mouse</summary>
+        public static string keepOnlyShortcut {
+            get {
+                return ResourceManager.GetString("keepOnlyShortcut", resourceCulture);
+            }
+        }
+
+        /// <summary>Go back</summary>
+        public static string restoreScreens {
+            get {
+                return ResourceManager.GetString("restoreScreens", resourceCulture);
+            }
+        }
+
+        /// <summary>Theme</summary>
+        public static string theme {
+            get {
+                return ResourceManager.GetString("theme", resourceCulture);
+            }
+        }
+
+        /// <summary>Dark</summary>
+        public static string themeDark {
+            get {
+                return ResourceManager.GetString("themeDark", resourceCulture);
+            }
+        }
+
+        /// <summary>Light</summary>
+        public static string themeLight {
+            get {
+                return ResourceManager.GetString("themeLight", resourceCulture);
+            }
+        }
+
+        /// <summary>Like Windows</summary>
+        public static string themeWindows {
+            get {
+                return ResourceManager.GetString("themeWindows", resourceCulture);
             }
         }
     }

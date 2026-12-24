@@ -4,7 +4,7 @@
         xmlns:tb="http://www.hardcodet.net/taskbar"
         xmlns:rs="clr-namespace:BlackScreens.Properties"
         Title="BlackScreens"
-        FontSize="18" Foreground="White" Background="Black" FontFamily="Ubuntu" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" BorderThickness="1" WindowStyle="None" KeyDown="Window_KeyDown" Width="800" SizeToContent="Height">
+        FontSize="18" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource BaseBorderBrush}" FontFamily="Ubuntu" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" BorderThickness="1" WindowStyle="None" KeyDown="Window_KeyDown" Width="800" SizeToContent="Height">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
         <Style x:Key="FocusVisual">
@@ -27,15 +27,11 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <SolidColorBrush x:Key="OptionMark.MouseOver.Background" Color="Black"/>
         <SolidColorBrush x:Key="OptionMark.MouseOver.Border" Color="#FF5593FF"/>
-        <SolidColorBrush x:Key="OptionMark.MouseOver.Glyph" Color="White"/>
         <SolidColorBrush x:Key="OptionMark.Disabled.Background" Color="#FFE6E6E6"/>
         <SolidColorBrush x:Key="OptionMark.Disabled.Border" Color="#FFBCBCBC"/>
         <SolidColorBrush x:Key="OptionMark.Disabled.Glyph" Color="#FF707070"/>
-        <SolidColorBrush x:Key="OptionMark.Pressed.Background" Color="Black"/>
         <SolidColorBrush x:Key="OptionMark.Pressed.Border" Color="#FF3C77DD"/>
-        <SolidColorBrush x:Key="OptionMark.Pressed.Glyph" Color="#FF212121"/>
         <SolidColorBrush x:Key="OptionMark.Static.Glyph" Color="#FF212121"/>
         <Style x:Key="CheckBoxStyleBlack" TargetType="{x:Type CheckBox}">
             <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
@@ -53,7 +49,7 @@
                             </Grid.ColumnDefinitions>
                             <Border x:Name="checkBoxBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Width="16" Height="16">
                                 <Grid x:Name="markGrid">
-                                    <Path x:Name="optionMark" Data="F1 M 9.97498,1.22334L 4.6983,9.09834L 4.52164,9.09834L 0,5.19331L 1.27664,3.52165L 4.255,6.08833L 8.33331,1.52588e-005L 9.97498,1.22334 Z " Fill="{DynamicResource OptionMark.Static.Background}" Margin="1" Opacity="0" Stretch="None"/>
+                                    <Path x:Name="optionMark" Data="F1 M 9.97498,1.22334L 4.6983,9.09834L 4.52164,9.09834L 0,5.19331L 1.27664,3.52165L 4.255,6.08833L 8.33331,1.52588e-005L 9.97498,1.22334 Z " Fill="{DynamicResource TextBrush}" Margin="1" Opacity="0" Stretch="None"/>
                                     <Rectangle x:Name="indeterminateMark" Fill="{StaticResource OptionMark.Static.Glyph}" Margin="2" Opacity="0"/>
                                 </Grid>
                             </Border>
@@ -65,10 +61,10 @@
                                 <Setter Property="Padding" Value="4,-1,0,0"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.MouseOver.Background}"/>
+                                <Setter Property="Background" TargetName="checkBoxBorder" Value="{DynamicResource WindowBackgroundBrush}"/>
                                 <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.MouseOver.Border}"/>
-                                <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource OptionMark.MouseOver.Glyph}"/>
-                                <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource OptionMark.MouseOver.Glyph}"/>
+                                <Setter Property="Fill" TargetName="optionMark" Value="{DynamicResource TextBrush}"/>
+                                <Setter Property="Fill" TargetName="indeterminateMark" Value="{DynamicResource TextBrush}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="false">
                                 <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.Disabled.Background}"/>
@@ -77,10 +73,10 @@
                                 <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource OptionMark.Disabled.Glyph}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="true">
-                                <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.Pressed.Background}"/>
+                                <Setter Property="Background" TargetName="checkBoxBorder" Value="{DynamicResource WindowBackgroundBrush}"/>
                                 <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.Pressed.Border}"/>
-                                <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource OptionMark.Pressed.Glyph}"/>
-                                <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource OptionMark.Pressed.Glyph}"/>
+                                <Setter Property="Fill" TargetName="optionMark" Value="{DynamicResource SecondaryTextBrush}"/>
+                                <Setter Property="Fill" TargetName="indeterminateMark" Value="{DynamicResource SecondaryTextBrush}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="true">
                                 <Setter Property="Opacity" TargetName="optionMark" Value="1"/>
@@ -100,7 +96,7 @@
         <WindowChrome CaptionHeight="32" ResizeBorderThickness="{x:Static SystemParameters.WindowResizeBorderThickness}" />
     </WindowChrome.WindowChrome>
     <StackPanel Width="796">
-        <Grid Grid.Row="0" Height="39px" VerticalAlignment="top" Background="#262626" Name="gridMain">
+        <Grid Grid.Row="0" Height="39px" VerticalAlignment="top" Background="{DynamicResource TitleBackgroundBrush}" Name="gridMain">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -117,7 +113,7 @@
 		Margin="4 0 0 0"
 		VerticalAlignment="Center"
 		FontSize="14"
-        Foreground="White"
+        Foreground="{DynamicResource TextBrush}"
 		Text="" MouseDown="Title_MouseDown">
                 </TextBlock>
             </Button>
@@ -162,26 +158,35 @@
                         <TextBlock Text="{Binding ShortcutText}" FontSize="14" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="#BBBBBB"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding HasConflict}" Value="True">
-                                            <Setter Property="Foreground" Value="#FF8888"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <Button Click="Switch_Click" Height="30" Width="160" Margin="0 6 0 4">
-                            <TextBlock Text="{Binding SwitchLabel}" FontSize="15"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 6 0 6">
+                            <Button Click="Switch_Click" Height="30" Width="116">
+                                <TextBlock Text="{Binding SwitchLabel}" FontSize="15"/>
+                            </Button>
+                            <Button Click="KeepOnly_Click" Height="30" Width="116" Margin="6 0 0 0" Visibility="{Binding CanBeKept, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{Binding KeepOnlyLabel}" FontSize="15"/>
+                            </Button>
+                        </StackPanel>
+                        <Button Click="Appearance_Click" Height="28" HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Margin="8 0">
+                                <Border Width="32" Height="18" Background="{Binding Preview}" BorderBrush="Gray" BorderThickness="1"/>
+                                <TextBlock Text="{x:Static rs:Resources.appearance}" FontSize="13" Margin="8 0 0 0" VerticalAlignment="Center"/>
+                            </StackPanel>
                         </Button>
-                        <TextBlock HorizontalAlignment="Center" FontSize="12">
-                            <Hyperlink Click="Image_Click" Foreground="White"><Run Text="{Binding ImageLabel, Mode=OneWay}"/></Hyperlink>
-                        </TextBlock>
                     </StackPanel>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <TextBlock Text="{Binding AllScreensShortcut}" FontSize="14" Foreground="#BBBBBB" HorizontalAlignment="Center" Margin="0 0 0 5"/>
+        <TextBlock Text="{Binding AllScreensShortcut}" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding KeepOnlyShortcut}" FontSize="14" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0 0 0 5"/>
 
         <Grid Margin="35 5 35 0">
             <Grid.ColumnDefinitions>
@@ -193,29 +198,31 @@
         </Grid>
 
         <WrapPanel Margin="35 12 35 0">
-            <CheckBox Margin="0 0 35 8" Foreground="White" Background="Black" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding HideTexts}">
+            <CheckBox Margin="0 0 35 8" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding HideTexts}">
                 <TextBlock Text="{x:Static rs:Resources.hideTexts}" Margin="6 0 0 0"/>
             </CheckBox>
-            <CheckBox Margin="0 0 35 8" Foreground="White" Background="Black" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding ClickThrough}">
+            <CheckBox Margin="0 0 35 8" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding ClickThrough}">
                 <TextBlock Text="{x:Static rs:Resources.allowClickThrough}" Margin="6 0 0 0"/>
             </CheckBox>
-            <CheckBox Margin="0 0 0 8" Foreground="White" Background="Black" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding ReduceAppOnLaunch}">
+            <CheckBox Margin="0 0 35 8" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding ReduceAppOnLaunch}">
                 <TextBlock Text="{x:Static rs:Resources.hideOnTaskbarOnStart}" Margin="6 0 0 0"/>
             </CheckBox>
-            <CheckBox Margin="0 0 35 8" Foreground="White" Background="Black" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding StartWithWindows}">
+            <CheckBox Margin="0 0 35 8" Foreground="{DynamicResource TextBrush}" Background="{DynamicResource WindowBackgroundBrush}" Style="{DynamicResource CheckBoxStyleBlack}" IsChecked="{Binding StartWithWindows}">
                 <TextBlock Text="{x:Static rs:Resources.startWithWindows}" Margin="6 0 0 0"/>
             </CheckBox>
         </WrapPanel>
-        <TextBlock Margin="35 0 35 8" FontSize="14" TextWrapping="Wrap" Foreground="#FF8888" Visibility="{Binding HasStartupMessage, Converter={StaticResource BoolToVisibility}}">
+        <TextBlock Margin="35 0 35 8" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource ErrorBrush}" Visibility="{Binding HasStartupMessage, Converter={StaticResource BoolToVisibility}}">
             <Run Text="{Binding StartupMessage, Mode=OneWay}"/>
-            <Hyperlink Click="StartupSettings_Click" Foreground="White"><Run Text="{x:Static rs:Resources.openWindowsSettings}"/></Hyperlink>
+            <Hyperlink Click="StartupSettings_Click" Foreground="{DynamicResource TextBrush}"><Run Text="{x:Static rs:Resources.openWindowsSettings}"/></Hyperlink>
         </TextBlock>
 
         <StackPanel Orientation="Horizontal" Margin="35 5 35 0">
             <TextBlock Text="{x:Static rs:Resources.shortcuts}" VerticalAlignment="Center" Margin="0 0 12 0"/>
-            <ComboBox Width="230" FontSize="15" Foreground="Black" ItemsSource="{Binding HotkeyChoices}" DisplayMemberPath="Label" SelectedValuePath="Mode" SelectedValue="{Binding Hotkeys}"/>
-            <TextBlock Margin="35 0 0 0" VerticalAlignment="Center" FontSize="14">
-                <Hyperlink Click="Diagnostic_Click" Foreground="White"><Run Name="tbDiagnostic" Text="{x:Static rs:Resources.copyDiagnostic}"/></Hyperlink>
+            <ComboBox Width="180" FontSize="15" Foreground="Black" ItemsSource="{Binding HotkeyChoices}" DisplayMemberPath="Label" SelectedValuePath="Mode" SelectedValue="{Binding Hotkeys}"/>
+            <TextBlock Text="{x:Static rs:Resources.theme}" VerticalAlignment="Center" Margin="25 0 12 0"/>
+            <ComboBox Width="140" FontSize="15" Foreground="Black" ItemsSource="{Binding ThemeChoices}" DisplayMemberPath="Label" SelectedValuePath="Mode" SelectedValue="{Binding Theme}"/>
+            <TextBlock Margin="25 0 0 0" VerticalAlignment="Center" FontSize="14">
+                <Hyperlink Click="Diagnostic_Click" Foreground="{DynamicResource TextBrush}"><Run Name="tbDiagnostic" Text="{x:Static rs:Resources.copyDiagnostic}"/></Hyperlink>
             </TextBlock>
         </StackPanel>
 
@@ -232,14 +239,18 @@
             </Button>
         </Grid>
 
-        <StackPanel Orientation="Horizontal" Visibility="Collapsed" Name="spUpdatesHistory" Background="#262626">
+        <StackPanel Orientation="Horizontal" Visibility="Collapsed" Name="spUpdatesHistory" Background="{DynamicResource TitleBackgroundBrush}">
             <Expander Name="expUpdatesHistory" IsExpanded="True" Collapsed="UpdatesHistory_Collapsed" Cursor="Hand"/>
-            <RichTextBox HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" Width="765" Name="rtbAboutText" IsDocumentEnabled="True" Background="Transparent" Foreground="White" BorderThickness="0" IsReadOnly="True" MaxHeight="250">
+            <RichTextBox HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" Width="765" Name="rtbAboutText" IsDocumentEnabled="True" Background="Transparent" Foreground="{DynamicResource TextBrush}" BorderThickness="0" IsReadOnly="True" MaxHeight="250">
                 <FlowDocument PageWidth="{Binding Path=ActualWidth, ElementName=rtbAboutText, Mode=OneWay}">
-                        <Paragraph Foreground="LightGreen" Margin="0">BlackScreens</Paragraph>
-                        <Paragraph Margin="0" xml:space="preserve">      Open Source. Working on Windows 10/11. <Hyperlink PreviewMouseLeftButtonDown="Hyperlink_PreviewMouseLeftButtonDown" NavigateUri="https://github.com/BlueBird67/BlackScreens" Foreground="White" Cursor="Hand">Github link</Hyperlink>.</Paragraph>
+                        <Paragraph Foreground="{DynamicResource HeadingBrush}" Margin="0">BlackScreens</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      Open Source. Working on Windows 10/11. <Hyperlink PreviewMouseLeftButtonDown="Hyperlink_PreviewMouseLeftButtonDown" NavigateUri="https://github.com/BlueBird67/BlackScreens" Foreground="{DynamicResource TextBrush}" Cursor="Hand">Github link</Hyperlink>.</Paragraph>
                         <Paragraph Margin="30 0 0 0">Option file location <Run Text="{Binding Path=OptionFileLocation, Mode=OneWay}"/></Paragraph>
-                        <Paragraph Foreground="LightGreen" Margin="0 10 0 0">Updates history</Paragraph>
+                        <Paragraph Foreground="{DynamicResource HeadingBrush}" Margin="0 10 0 0">Updates history</Paragraph>
+                        <Paragraph Margin="0" FontWeight="Bold">v1.16 (in preparation)</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      - "Only this one": switch off all the other screens, then go back to the previous state</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      - Black, a color or an image for each screen. Images are no longer distorted</Paragraph>
+                        <Paragraph Margin="0" xml:space="preserve">      - Light or dark theme</Paragraph>
                         <Paragraph Margin="0" FontWeight="Bold">v1.15.1 (24/12/2026)</Paragraph>
                         <Paragraph Margin="0" xml:space="preserve">      - "Set image" link works again</Paragraph>
                         <Paragraph Margin="0" FontWeight="Bold">v1.15 (23/12/2026)</Paragraph>

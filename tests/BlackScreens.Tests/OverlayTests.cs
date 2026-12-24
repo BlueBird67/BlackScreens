@@ -13,7 +13,7 @@ public class OverlayTests
         Exception? error = null;
         var thread = new Thread(() =>
         {
-            var overlays = new OverlayManager((monitor, window) => window.ApplyPreferences(new UserPreferences(), "", ""));
+            var overlays = new OverlayManager((monitor, window) => window.ApplyPreferences(new UserPreferences(), ScreenAppearance.Black, ""));
             try { test(overlays); }
             catch (Exception e) { error = e; }
             overlays.CloseAll();
@@ -65,5 +65,59 @@ public class OverlayTests
         overlays.UpdateMonitors([Monitor(1, "D1")]);
         overlays.Toggle(4);
         Assert.False(overlays.AnyBlack);
+    });
+
+    private static MonitorInfo[] Three => [Monitor(1, "D1"), Monitor(2, "D2"), Monitor(3, "D3")];
+
+    [Fact]
+    public void Keeping_a_screen_twice_restores_the_previous_state() => RunOnUiThread(overlays =>
+    {
+        overlays.UpdateMonitors(Three);
+        overlays.Toggle(1);
+        overlays.KeepOnly("id1"); // was black: it comes back, the others go off
+        Assert.Equal([2, 3], Black(overlays));
+        overlays.KeepOnly("id3");
+        Assert.Equal([1, 2], Black(overlays));
+        overlays.KeepOnly("id3");
+        Assert.Equal([1], Black(overlays));
+        Assert.Null(overlays.KeptId);
+    });
+
+    [Fact]
+    public void Shortcut_goes_back_from_any_screen() => RunOnUiThread(overlays =>
+    {
+        overlays.UpdateMonitors(Three);
+        overlays.ToggleKeepOnly("id2");
+        Assert.Equal([1, 3], Black(overlays));
+        overlays.ToggleKeepOnly("id1"); // the mouse moved
+        Assert.Empty(Black(overlays));
+    });
+
+    [Fact]
+    public void Switching_a_screen_ends_the_kept_mode() => RunOnUiThread(overlays =>
+    {
+        overlays.UpdateMonitors(Three);
+        overlays.KeepOnly("id1");
+        overlays.Toggle(2);
+        Assert.Null(overlays.KeptId);
+        Assert.Equal([3], Black(overlays));
+        overlays.KeepOnly("id1");
+        overlays.KeepOnly("id1");
+        Assert.Equal([3], Black(overlays));
+    });
+
+    [Fact]
+    public void Kept_screen_survives_sleep_and_can_always_be_left() => RunOnUiThread(overlays =>
+    {
+        overlays.UpdateMonitors(Three);
+        overlays.KeepOnly("id2");
+        overlays.UpdateMonitors([Monitor(1, "D1")]);
+        overlays.UpdateMonitors(Three);
+        Assert.Equal([1, 3], Black(overlays));
+        overlays.UpdateMonitors([Monitor(1, "D1")]); // the kept screen is gone
+        overlays.ToggleKeepOnly("id1");
+        Assert.Empty(Black(overlays));
+        overlays.ToggleKeepOnly("id1"); // nothing to switch off with a single screen
+        Assert.Null(overlays.KeptId);
     });
 }

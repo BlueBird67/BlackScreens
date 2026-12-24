@@ -13,6 +13,15 @@ public class KnownMonitor
     public string Name { get; set; } = "";
     public int Number { get; set; }
     public string Image { get; set; } = "";
+    /// <summary>"#RRGGBB", or empty for black.</summary>
+    public string Color { get; set; } = "";
+
+    [XmlIgnore]
+    public ScreenAppearance Appearance
+    {
+        get => new(Color ?? "", Image ?? "");
+        set => (Color, Image) = (value.Color, value.Image);
+    }
 }
 
 /// <summary>User options. The file stays readable by version 1.14 and older.</summary>
@@ -27,6 +36,7 @@ public class UserPreferences
     public bool ReduceAppOnLaunch { get; set; }
     public bool FirstAppLaunch { get; set; } = true;
     public HotkeyMode Hotkeys { get; set; } = HotkeyMode.Alt;
+    public AppTheme Theme { get; set; } = AppTheme.Dark;
 
     // Images by screen position, from version 1.14 and older: moved to Monitors when the screen is seen
     public string ImageFileNameScreen1 { get; set; } = "";

@@ -1,11 +1,9 @@
-using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using static BlackScreensWPF.NativeMethods;
 
@@ -15,7 +13,7 @@ namespace BlackScreensWPF;
 public partial class BlackWindow : Window
 {
     private readonly DispatcherTimer cursorTimer = new();
-    private string? currentImage;
+    private ScreenAppearance? currentAppearance;
 
     public IntPtr Handle { get; }
     public MonitorInfo Monitor { get; private set; }
@@ -34,7 +32,7 @@ public partial class BlackWindow : Window
         };
     }
 
-    public void ApplyPreferences(UserPreferences preferences, string image, string shortcut)
+    public void ApplyPreferences(UserPreferences preferences, ScreenAppearance appearance, string shortcut)
     {
         Opacity = preferences.Opacity / 100.0;
         spInfo.Visibility = preferences.ShowTextsOnBlackScreens ? Visibility.Visible : Visibility.Hidden;
@@ -49,31 +47,12 @@ public partial class BlackWindow : Window
         int style = GetWindowLong(Handle, GWL_EXSTYLE);
         SetWindowLong(Handle, GWL_EXSTYLE, preferences.ClickThrough ? style | WS_EX_TRANSPARENT : style & ~WS_EX_TRANSPARENT);
 
-        if (image != currentImage)
+        if (appearance != currentAppearance)
         {
-            currentImage = image;
-            Background = LoadImage(image) ?? Brushes.Black;
-        }
-    }
-
-    private static Brush? LoadImage(string image)
-    {
-        if (string.IsNullOrEmpty(image))
-            return null;
-        try
-        {
-            var bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.CacheOption = BitmapCacheOption.OnLoad; // the file is not locked
-            bitmap.UriSource = new Uri(image);
-            bitmap.EndInit();
-            bitmap.Freeze();
-            return new ImageBrush(bitmap);
-        }
-        catch (Exception e) when (e is IOException or UriFormatException or NotSupportedException or UnauthorizedAccessException or ArgumentException or COMException)
-        {
-            Log.Write("Image not readable, black color used", e);
-            return null;
+            currentAppearance = appearance;
+            Background = appearance.ToBrush();
+            foreach (var text in new[] { tbScreenName, tbKeyboardHelp, tbClickHelp })
+                text.Foreground = appearance.NeedsDarkText ? Brushes.Black : Brushes.White;
         }
     }
 

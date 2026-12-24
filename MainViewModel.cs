@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Windows.Media;
 using BlackScreens.Properties;
 
 namespace BlackScreensWPF;
@@ -12,27 +13,33 @@ public sealed class ScreenViewModel
     public required string Shortcut { get; init; }
     public required bool HasConflict { get; init; }
     public required bool IsBlack { get; init; }
-    public required string Image { get; init; }
+    public required ScreenAppearance Appearance { get; init; }
+    public Brush? Preview { get; init; }
+    public bool IsKept { get; init; }
+    public bool CanBeKept { get; init; }
 
     public string Name => $"{Monitor.Number}. {Monitor.Name}";
     public string ShortcutText => HasConflict ? string.Format(Resources.shortcutUnavailable, Shortcut) : Shortcut;
     public string SwitchLabel => IsBlack ? Resources.switchOn : Resources.switchOff;
-    public string ImageLabel => Image.Length == 0 ? Resources.setImage : Resources.stopUsingImage;
+    public string KeepOnlyLabel => IsKept ? Resources.restoreScreens : Resources.keepOnly;
     public string Details => $"{Monitor.Bounds}{Environment.NewLine}{Monitor.ScalePercent} %{Environment.NewLine}{Monitor.DeviceName}";
 }
 
 public sealed record HotkeyChoice(HotkeyMode Mode, string Label);
+public sealed record ThemeChoice(AppTheme Mode, string Label);
 
 /// <summary>Options and screens displayed by the parameters window.</summary>
 public sealed class MainViewModel(UserPreferences preferences, string preferencesFile) : INotifyPropertyChanged
 {
     private string allScreensShortcut = "";
+    private string keepOnlyShortcut = "";
     private StartupState startup;
 
     public event PropertyChangedEventHandler? PropertyChanged;
     /// <summary>An option was changed by the user.</summary>
     public event Action? OptionChanged;
     public event Action? HotkeyModeChanged;
+    public event Action? ThemeChanged;
 
     public ObservableCollection<ScreenViewModel> Screens { get; } = [];
 
@@ -45,6 +52,32 @@ public sealed class MainViewModel(UserPreferences preferences, string preference
         new(HotkeyMode.CtrlShift, "Ctrl + Shift + 0-9"),
         new(HotkeyMode.None, Resources.shortcutsDisabled)
     ];
+
+    public IReadOnlyList<ThemeChoice> ThemeChoices { get; } =
+    [
+        new(AppTheme.Dark, Resources.themeDark),
+        new(AppTheme.Light, Resources.themeLight),
+        new(AppTheme.Windows, Resources.themeWindows)
+    ];
+
+    public AppTheme Theme
+    {
+        get => preferences.Theme;
+        set
+        {
+            if (value == preferences.Theme)
+                return;
+            preferences.Theme = value;
+            ThemeChanged?.Invoke();
+            NotifyOption();
+        }
+    }
+
+    public string KeepOnlyShortcut
+    {
+        get => keepOnlyShortcut;
+        set { keepOnlyShortcut = value; Notify(); }
+    }
 
     public string AllScreensShortcut
     {
